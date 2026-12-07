@@ -2693,7 +2693,7 @@ reading: on Track 1 the question adds little once an LLM text and ReasonEmbed (w
   2a current (the LLM text is a better first-stage query than the bare question), not on 2a history.
 time: estimate ~45 min / actual ~15 min of work + ~40 min GPU in the background.
 
-## 2026-12-07 14:50–15:00 — D5: paper tables and RESULTS regenerated
+## 2026-12-07 14:49–14:51 — D5: paper tables and RESULTS regenerated
 `scripts/paper_tables.py`: table 1 / `c_main` read `final_1207.json` (answer-free row = `2a_history_noans`, M0;
   `2a_history_q` no longer appears); captions name the team (CLU Lab) in `c_main` and `t1_submission`; `c_variants` /
   `t9_variants` gain the rows r (no q) and h (no q) and say that only the first-stage text varies; `t9_recall` cost row
@@ -2704,4 +2704,18 @@ time: estimate ~45 min / actual ~15 min of work + ~40 min GPU in the background.
   tables. RESULTS: `make_results.py` + new `results_1207.py` (X of 2026-12-07, AV pull, AW rule 21, AX ablation without
   answers, AY pool cost); AQ (results_1123.py) shows r / h and pool 500. The run tags stay `UA_*` (a tag is not a team
   name; renaming them would change every file — left for the supervisor).
-time: estimate ~30 min / actual ~25 min.
+time: estimate ~30 min / actual ~10 min (generators were written while the GPU ran, 13:50–14:10).
+
+## 2026-12-07 14:52 — D6: end of the session
+state: main runs unchanged (1a `UA_1a_main` 0.3667, 1b `UA_1b_main` 0.4053, 2a `UA_2a_auto` → `2a_history_rr`
+  0.5507). Config: answer-free run = `2a_history_noans` (M0, 0.4908; fallback and `2a_auto` without-answers branch);
+  `2a_history_q` unused. Rule 21 not adopted. No experiment is running; the GPU is free. No new LLM generation in this
+  session (every LLM text from the cache; new: ReasonEmbed document / query vectors and reranker scores, cached).
+not done / open: nothing of D0–D6 skipped. Open for the supervisor: (1) the reranker over M0 would pass the rule-16
+  criterion (train +0.007 [+0.000, +0.014], dev +0.004; D2) — add it to the answer-free run or keep M0 plain;
+  (2) run tags are still `UA_*` — rename to a CLU Lab tag?; (3) registration form (one per team) is open on the site.
+outside the repo: report `~/semeval-reteco/notes/RETECO_report_2026-12-07.{md,txt}` (Russian; .txt UTF-8 BOM / CRLF,
+  copy on the desktop) and the handoff zip on the desktop (git bundle, notes, new caches: reranker scores, the
+  ReasonEmbed vector files changed today; session transcript).
+time: session 13:38–~15:00 (estimate 5–6 h); GPU ≈ 1 h (D0 9 min, rule-21 search 2.5 min, D1 ReasonEmbed ~40 min,
+  D2 reranker 3 min, rule 21 ReasonEmbed 4 min).

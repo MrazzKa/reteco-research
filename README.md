@@ -9,8 +9,14 @@ Code, experiment log and generated results only. Notes and meeting briefs are ke
 answer-free system: `2a_history_noans` (M0 = the main pipeline with every earlier answer removed, dev 0.4908) is now the
 2a fallback and the `without_answers` branch of `2a_auto`; `2a_history_q` (H0q+RE) is unused (`_unused_runs`).
 Checked on a synthetic answer-free test release from dev: `2a_auto` → `2a_history_noans` in 11 / 11 domains, 0.4908,
-format_checker exit 0. Main runs unchanged unless rule 21 says otherwise (see LOG). The starter kit's new scorer
-(05.12, leaderboard rules) gives the same numbers on our files.
+format_checker exit 0. Main runs unchanged (1a 0.3667, 1b 0.4053, 2a_auto → `2a_history_rr` 0.5507). The starter
+kit's new scorer (05.12, leaderboard rules) gives the same numbers on our files. Analyses (no choice): r or h alone,
+without the question, is as good as q+r+h on Track 1 but −0.02 on 2a history (AQ); without answers ReasonEmbed is
+still the largest dev step (+0.098; with answers +0.087) (AX); "the history pulls back" — an earlier turn's gold
+(not gold now) is in the main top 10 for 42% of later dev turns and 86% of new-gold turns, vs 21% / 44% for the
+current turn alone (AV). Rule 21 (more weight to the current question at the hybrid stage): no grid point beats Hb on
+train, not adopted (AW). ReasonEmbed over the top 1000 instead of 50 would cost ≈ 18–25 h instead of ≈ 2–3 h on one
+GPU (AY).
 
 **2026-11-23 (RESULTS AQ–AU, LOG 2026-11-23):** main runs unchanged. (1) Query variants through the whole final
 system (N1): with no LLM at all (question → BM25 + dense → ReasonEmbed) dev is 1a 0.348, 1b 0.366, 2a current 0.359,
