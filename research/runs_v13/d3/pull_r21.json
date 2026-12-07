@@ -201,6 +201,106 @@
     ]
    }
   },
+  "rule 21: k1 w1 + RE, question twice in the RE query": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.2365
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.3864
+   },
+   "pull3_macro": 0.2138,
+   "pull10_macro": 0.3702,
+   "mean_pulled_docs_top10": 0.648,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.5995
+   },
+   "ndcg_with_pull3": {
+    "n": 153,
+    "ndcg10": 0.5333
+   },
+   "ndcg_without_pull3": {
+    "n": 494,
+    "ndcg10": 0.62
+   },
+   "ndcg_with_pull10": {
+    "n": 250,
+    "ndcg10": 0.5855
+   },
+   "ndcg_without_pull10": {
+    "n": 397,
+    "ndcg10": 0.6083
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.1954
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.338
+     },
+     "ndcg_with_pull10": {
+      "n": 192,
+      "ndcg10": 0.6349
+     },
+     "ndcg_without_pull10": {
+      "n": 376,
+      "ndcg10": 0.6248
+     },
+     "ndcg_with_pull3": {
+      "n": 111,
+      "ndcg10": 0.5859
+     },
+     "ndcg_without_pull3": {
+      "n": 457,
+      "ndcg10": 0.6385
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.5316
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.7342
+     },
+     "ndcg_with_pull10": {
+      "n": 58,
+      "ndcg10": 0.4219
+     },
+     "ndcg_without_pull10": {
+      "n": 21,
+      "ndcg10": 0.313
+     },
+     "ndcg_with_pull3": {
+      "n": 42,
+      "ndcg10": 0.3945
+     },
+     "ndcg_without_pull3": {
+      "n": 37,
+      "ndcg10": 0.3912
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 3,
+    "pull10": 4,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "earth_science/106_turn_3",
+     "hardware/ex_15430_turn_4",
+     "law/ex_106319_turn_4"
+    ]
+   }
+  },
   "Hb hybrid (pool 50)": {
    "turns_ge2": 647,
    "pull3": {
@@ -410,6 +510,14 @@
     0.0074
    ],
    "p_le_0": 0.1342
+  },
+  "rule 21: k1 w1 + RE, question twice in the RE query": {
+   "diff": -0.0131,
+   "ci95": [
+    -0.0271,
+    -0.001
+   ],
+   "p_le_0": 0.9831
   },
   "Hb hybrid (pool 50)": {
    "diff": -0.034,

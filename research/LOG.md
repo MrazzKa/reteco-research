@@ -2659,3 +2659,36 @@ reading: the "pull" cannot be removed at the hybrid stage by up-weighting the qu
   history anyway. If the pull is to be attacked, it has to be in the ReasonEmbed query / reranker (the stages that
   add +0.03 / +0.02 of pull, D3a) — the RE-query variant below is a first look.
 time: estimate ~1 h of the D3 budget / actual 25 min (+ 20 min CPU hybrid in the background).
+
+## 2026-12-07 14:35–14:48 — rule 21 add-on (analysis only): ReasonEmbed query with the current question twice
+command: `queue_1207d.sh` → `reason_rerank.py --query-cond 2a_hist3qa_q2 --name r21_best_q2` over the k1 w1 point (new
+  query condition: "Current question: <c>\n" + the Hb body; 3 min); `r21_report.py --best-name r21_best_q2` →
+  `r21/report_q2.json`; pull in `d3/pull_r21.json`.
+result: train sub 0.5814 / dev 0.5408 vs `2a_history` 0.5830 / 0.5475: Δ train −0.0016 [−0.012, +0.008], dev −0.0067
+  [−0.014, +0.000]. Dev by group: first 0.519 vs 0.521, recycled 0.628 vs 0.637, **new 0.393 vs 0.376**. Pull@10
+  0.386 vs 0.396 (new-gold turns 0.734 vs 0.772).
+reading: the same trade-off as at the hybrid stage — more weight on the current question helps the 79 new-gold turns
+  and costs more on the 568 recycled-gold ones; the net is ≤ 0. Not a candidate.
+
+## 2026-12-07 13:52–14:48 — D1 result: r alone / h alone through the whole system (analysis, no choice)
+commands: `queue_1207b.sh`: `qexp_search.py --cond 2a_hist3qa --query-cond 2a_history_qfirst --variants r h` (1.4 min),
+  `hybrid.py` → `hist/t2/hybrid_d1.json` (r: z-score α 0.5, full train 0.4385 / dev 0.4030; h: see report), ReasonEmbed
+  8 runs `d1_*` (rule-8 grid; 1a / 1b pools had 1.7k–3k new documents each; 13:57–14:35); `n1_report.py` (full, with
+  r / h and pool 500) → `n1/report.json` (every final macro asserted equal to the reason_rerank report).
+final system (hybrid + ReasonEmbed, pool 50), train sub / dev, Δ dev [95% CI] vs q+r+h (Δ train):
+  1a   q 0.2787 / 0.3476 · **r 0.3164 / 0.3643** Δ −0.002 [−0.017, +0.012] (train +0.009) · h 0.3116 / 0.3522 Δ −0.015
+       [−0.032, +0.002] (+0.004) · q+r 0.3051 / 0.3604 · q+h 0.3047 / 0.3581 · q+r+h 0.3078 / 0.3667
+  1b   q 0.3492 / 0.3657 · r 0.3829 / 0.3977 Δ −0.008 [−0.022, +0.006] (+0.007) · h 0.3693 / 0.4001 Δ −0.005 (−0.006) ·
+       q+r 0.3662 / 0.4021 · q+h 0.3694 / 0.4065 · q+r+h 0.3754 / 0.4053
+  2a current  q 0.3967 / 0.3591 · r 0.4106 / 0.3762 Δ −0.002 (train −0.021 [−0.035, −0.008]) · h 0.4187 / 0.3699 Δ −0.008
+       [−0.015, −0.001] (−0.013) · q+r+h 0.4317 / 0.3779
+  2a history  q 0.5804 / 0.5377 · r 0.5689 / 0.5267 Δ **−0.021** [−0.030, −0.011] (−0.014) · h 0.5573 / 0.5247 Δ
+       **−0.023** [−0.032, −0.014] (−0.026) · q+r+h 0.5830 / 0.5475
+  ReasonEmbed way: interp 0.8–0.9 everywhere except 2a history r / h (top 50 = ReasonEmbed order only); the rule-8
+  margin over "none" is met by every new variant. The ReasonEmbed query is the main system's in every row.
+reading: on Track 1 the question adds little once an LLM text and ReasonEmbed (which reads the question) are there:
+  r alone is as good as q+r+h (1a dev −0.002, train +0.009; 1b −0.008 / +0.007), h alone a bit worse. On Track 2 the
+  first-stage text needs the conversation: without the history text (r or h alone) the history system loses −0.02 on
+  dev and train — the LLM's summary of the history does not replace it. Both single texts beat q alone on Track 1 and
+  2a current (the LLM text is a better first-stage query than the bare question), not on 2a history.
+time: estimate ~45 min / actual ~15 min of work + ~40 min GPU in the background.

@@ -1,0 +1,17 @@
+=== 14:35:36 best 2a_hist3qa__r21k1w1
+  [2a_hist3qa__r21k1w1] 0 docs + 1188 queries in 168s
+== t2 2a_hist3qa__r21k1w1: none train 0.5143 dev 0.4582 | best on train ('interp', 0.9): train 0.5814 dev 0.5408 train boot {'diff': 0.067, 'ci95': [0.0423, 0.0916], 'p_le_0': 0.0}
+   none=0: train 0.5143  dev 0.4582
+   top=10: train 0.5428  dev 0.495
+   top=20: train 0.5646  dev 0.5282
+   top=50: train 0.5792  dev 0.539
+   interp=0.1: train 0.5181  dev 0.4687
+   interp=0.2: train 0.5263  dev 0.4796
+   interp=0.3: train 0.5347  dev 0.4897
+   interp=0.4: train 0.5454  dev 0.5013
+   interp=0.5: train 0.5592  dev 0.5114
+   interp=0.6: train 0.5668  dev 0.5224
+   interp=0.7: train 0.5798  dev 0.5287
+   interp=0.8: train 0.5784  dev 0.536
+   interp=0.9: train 0.5814  dev 0.5408
+=== 14:38:34 ALLDONE

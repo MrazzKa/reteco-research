@@ -1,0 +1,488 @@
+=== 13:48:54 /home/timur_rk/semeval-reteco/.venv/bin/python rule21_search.py --data ../../reteco_data_v11 --kit ../../RETECO/starter_kit --llm ../research/runs_v13/llm/t2 --emb ../research/runs_v12/emb --out ../research/runs_v13/r21
+    model BAAI/bge-base-en-v1.5 rev a5beb1e3e6 dim 768 max_len 512 fp16=True (5s)
+    index: 16,381 docs, 1s (lucene)
+[drones] indexes ready (1s)
+    2a_hist3qa__r21k1          104 topics (104 unique)    0.9s
+  train 2a_hist3qa__r21k1        bm25 0.2632
+    2a_hist3qa__r21k2          104 topics (104 unique)    0.9s
+  train 2a_hist3qa__r21k2        bm25 0.2656
+    2a_hist3qa__r21k4          104 topics (104 unique)    0.9s
+  train 2a_hist3qa__r21k4        bm25 0.2603
+  train 2a_hist3qa__r21w1        dense 0.4350
+  train 2a_hist3qa__r21w2        dense 0.4232
+  train 2a_hist3qa__r21w4        dense 0.3972
+    2a_hist3qa__r21k1           38 topics (38 unique)    0.3s
+    2a_hist3qa__r21k2           38 topics (38 unique)    0.4s
+    2a_hist3qa__r21k4           38 topics (38 unique)    0.4s
+    index: 16,712 docs, 1s (lucene)
+[politics] indexes ready (1s)
+    2a_hist3qa__r21k1          159 topics (159 unique)    1.5s
+  train 2a_hist3qa__r21k1        bm25 0.4295
+    2a_hist3qa__r21k2          159 topics (159 unique)    1.6s
+  train 2a_hist3qa__r21k2        bm25 0.4340
+    2a_hist3qa__r21k4          159 topics (159 unique)    1.7s
+  train 2a_hist3qa__r21k4        bm25 0.4275
+  train 2a_hist3qa__r21w1        dense 0.4702
+  train 2a_hist3qa__r21w2        dense 0.4432
+  train 2a_hist3qa__r21w4        dense 0.3892
+    2a_hist3qa__r21k1           54 topics (54 unique)    0.4s
+    2a_hist3qa__r21k2           54 topics (54 unique)    0.5s
+    2a_hist3qa__r21k4           54 topics (54 unique)    0.5s
+    index: 20,027 docs, 1s (lucene)
+[law] indexes ready (1s)
+    2a_hist3qa__r21k1          164 topics (164 unique)    1.4s
+  train 2a_hist3qa__r21k1        bm25 0.2951
+    2a_hist3qa__r21k2          164 topics (164 unique)    1.5s
+  train 2a_hist3qa__r21k2        bm25 0.2930
+    2a_hist3qa__r21k4          164 topics (164 unique)    1.7s
+  train 2a_hist3qa__r21k4        bm25 0.2826
+  train 2a_hist3qa__r21w1        dense 0.4298
+  train 2a_hist3qa__r21w2        dense 0.4066
+  train 2a_hist3qa__r21w4        dense 0.3619
+    2a_hist3qa__r21k1           66 topics (66 unique)    0.6s
+    2a_hist3qa__r21k2           66 topics (66 unique)    0.6s
+    2a_hist3qa__r21k4           66 topics (66 unique)    0.7s
+    index: 23,297 docs, 2s (lucene)
+[medicalsciences] indexes ready (2s)
+    2a_hist3qa__r21k1          139 topics (139 unique)    1.3s
+  train 2a_hist3qa__r21k1        bm25 0.2235
+    2a_hist3qa__r21k2          139 topics (139 unique)    1.3s
+  train 2a_hist3qa__r21k2        bm25 0.2245
+    2a_hist3qa__r21k4          139 topics (139 unique)    1.4s
+  train 2a_hist3qa__r21k4        bm25 0.2079
+  train 2a_hist3qa__r21w1        dense 0.4974
+  train 2a_hist3qa__r21w2        dense 0.4846
+  train 2a_hist3qa__r21w4        dense 0.4538
+    2a_hist3qa__r21k1           44 topics (44 unique)    0.4s
+    2a_hist3qa__r21k2           44 topics (44 unique)    0.4s
+    2a_hist3qa__r21k4           44 topics (44 unique)    0.4s
+    index: 26,308 docs, 1s (lucene)
+[hardware] indexes ready (1s)
+    2a_hist3qa__r21k1          130 topics (130 unique)    1.3s
+  train 2a_hist3qa__r21k1        bm25 0.2425
+    2a_hist3qa__r21k2          130 topics (130 unique)    1.3s
+  train 2a_hist3qa__r21k2        bm25 0.2454
+    2a_hist3qa__r21k4          130 topics (130 unique)    1.4s
+  train 2a_hist3qa__r21k4        bm25 0.2501
+  train 2a_hist3qa__r21w1        dense 0.3477
+  train 2a_hist3qa__r21w2        dense 0.3294
+  train 2a_hist3qa__r21w4        dense 0.3047
+    2a_hist3qa__r21k1           58 topics (58 unique)    0.5s
+    2a_hist3qa__r21k2           58 topics (58 unique)    0.6s
+    2a_hist3qa__r21k4           58 topics (58 unique)    0.6s
+    index: 50,220 docs, 2s (lucene)
+[economics] indexes ready (2s)
+    2a_hist3qa__r21k1          196 topics (196 unique)    1.6s
+  train 2a_hist3qa__r21k1        bm25 0.4883
+    2a_hist3qa__r21k2          196 topics (196 unique)    1.7s
+  train 2a_hist3qa__r21k2        bm25 0.4865
+    2a_hist3qa__r21k4          196 topics (196 unique)    1.8s
+  train 2a_hist3qa__r21k4        bm25 0.4757
+  train 2a_hist3qa__r21w1        dense 0.4341
+  train 2a_hist3qa__r21w2        dense 0.4036
+  train 2a_hist3qa__r21w4        dense 0.3563
+    2a_hist3qa__r21k1           92 topics (92 unique)    0.8s
+    2a_hist3qa__r21k2           92 topics (92 unique)    0.8s
+    2a_hist3qa__r21k4           92 topics (92 unique)    0.9s
+    index: 52,835 docs, 2s (lucene)
+[psychology] indexes ready (2s)
+    2a_hist3qa__r21k1          234 topics (234 unique)    1.9s
+  train 2a_hist3qa__r21k1        bm25 0.6060
+    2a_hist3qa__r21k2          234 topics (234 unique)    1.9s
+  train 2a_hist3qa__r21k2        bm25 0.6025
+    2a_hist3qa__r21k4          234 topics (234 unique)    2.2s
+  train 2a_hist3qa__r21k4        bm25 0.5928
+  train 2a_hist3qa__r21w1        dense 0.5210
+  train 2a_hist3qa__r21w2        dense 0.4830
+  train 2a_hist3qa__r21w4        dense 0.4127
+    2a_hist3qa__r21k1           99 topics (99 unique)    0.8s
+    2a_hist3qa__r21k2           99 topics (99 unique)    0.8s
+    2a_hist3qa__r21k4           99 topics (99 unique)    0.9s
+    index: 57,359 docs, 2s (lucene)
+[biology] indexes ready (2s)
+    2a_hist3qa__r21k1          247 topics (247 unique)    2.1s
+  train 2a_hist3qa__r21k1        bm25 0.7283
+    2a_hist3qa__r21k2          247 topics (247 unique)    2.2s
+  train 2a_hist3qa__r21k2        bm25 0.7256
+    2a_hist3qa__r21k4          247 topics (247 unique)    2.3s
+  train 2a_hist3qa__r21k4        bm25 0.7134
+  train 2a_hist3qa__r21w1        dense 0.4729
+  train 2a_hist3qa__r21w2        dense 0.4397
+  train 2a_hist3qa__r21w4        dense 0.3913
+    2a_hist3qa__r21k1          115 topics (115 unique)    1.0s
+    2a_hist3qa__r21k2          115 topics (115 unique)    1.0s
+    2a_hist3qa__r21k4          115 topics (115 unique)    1.1s
+    index: 60,792 docs, 2s (lucene)
+[sustainable_living] indexes ready (2s)
+    2a_hist3qa__r21k1          235 topics (235 unique)    1.9s
+  train 2a_hist3qa__r21k1        bm25 0.6128
+    2a_hist3qa__r21k2          235 topics (235 unique)    2.1s
+  train 2a_hist3qa__r21k2        bm25 0.6084
+    2a_hist3qa__r21k4          235 topics (235 unique)    2.2s
+  train 2a_hist3qa__r21k4        bm25 0.6081
+  train 2a_hist3qa__r21w1        dense 0.5554
+  train 2a_hist3qa__r21w2        dense 0.5292
+  train 2a_hist3qa__r21w4        dense 0.4615
+    2a_hist3qa__r21k1           84 topics (84 unique)    0.7s
+    2a_hist3qa__r21k2           84 topics (84 unique)    0.7s
+    2a_hist3qa__r21k4           84 topics (84 unique)    0.8s
+    index: 61,961 docs, 1s (lucene)
+[robotics] indexes ready (2s)
+    2a_hist3qa__r21k1          184 topics (184 unique)    1.3s
+  train 2a_hist3qa__r21k1        bm25 0.4939
+    2a_hist3qa__r21k2          184 topics (184 unique)    1.4s
+  train 2a_hist3qa__r21k2        bm25 0.5003
+    2a_hist3qa__r21k4          184 topics (184 unique)    1.5s
+  train 2a_hist3qa__r21k4        bm25 0.4977
+  train 2a_hist3qa__r21w1        dense 0.3507
+  train 2a_hist3qa__r21w2        dense 0.3263
+  train 2a_hist3qa__r21w4        dense 0.2802
+    2a_hist3qa__r21k1           75 topics (75 unique)    0.5s
+    2a_hist3qa__r21k2           75 topics (75 unique)    0.6s
+    2a_hist3qa__r21k4           75 topics (75 unique)    0.7s
+    index: 121,249 docs, 4s (lucene)
+[earth_science] indexes ready (4s)
+    2a_hist3qa__r21k1          321 topics (321 unique)    3.0s
+  train 2a_hist3qa__r21k1        bm25 0.6524
+    2a_hist3qa__r21k2          321 topics (321 unique)    3.0s
+  train 2a_hist3qa__r21k2        bm25 0.6547
+    2a_hist3qa__r21k4          321 topics (321 unique)    3.2s
+  train 2a_hist3qa__r21k4        bm25 0.6516
+  train 2a_hist3qa__r21w1        dense 0.4177
+  train 2a_hist3qa__r21w2        dense 0.3980
+  train 2a_hist3qa__r21w4        dense 0.3651
+    2a_hist3qa__r21k1          133 topics (133 unique)    1.1s
+    2a_hist3qa__r21k2          133 topics (133 unique)    1.2s
+    2a_hist3qa__r21k4          133 topics (133 unique)    1.3s
+stats {'missing_generations': 0, 'turns': 2971, 'turns_empty_history': 707}; wrote ../research/runs_v13/r21/results.json
+=== exit 0
+=== 13:51:21 R21_SEARCH_DONE
+=== 13:51:21 /home/timur_rk/semeval-reteco/.venv/bin/python qexp_search.py --data ../../reteco_data_v11 --kit ../../RETECO/starter_kit --track 2 --cond 2a_hist3qa --query-cond 2a_history_qfirst --variants r h --llm ../research/runs_v13/llm/t2 --model bge-base --max-len 512 --emb ../research/runs_v12/emb --out ../research/runs_v13/hist/t2
+    model BAAI/bge-base-en-v1.5 rev a5beb1e3e6 dim 768 max_len 512 fp16=True (5s)
+    index: 16,381 docs, 1s (lucene)
+[t2/drones] indexes ready (1s)
+    2a_hist3qa__r              104 topics (104 unique)    0.3s
+  train r      bm25 0.2509  dense 0.3569
+    2a_hist3qa__h              104 topics (104 unique)    0.3s
+  train h      bm25 0.2188  dense 0.4144
+    2a_hist3qa__r               38 topics (38 unique)    0.1s
+    2a_hist3qa__h               38 topics (38 unique)    0.1s
+    index: 16,712 docs, 1s (lucene)
+[t2/politics] indexes ready (1s)
+    2a_hist3qa__r              159 topics (159 unique)    0.5s
+  train r      bm25 0.3286  dense 0.4036
+    2a_hist3qa__h              159 topics (159 unique)    0.5s
+  train h      bm25 0.3351  dense 0.4164
+    2a_hist3qa__r               54 topics (54 unique)    0.2s
+    2a_hist3qa__h               54 topics (54 unique)    0.2s
+    index: 20,027 docs, 1s (lucene)
+[t2/law] indexes ready (1s)
+    2a_hist3qa__r              164 topics (164 unique)    0.5s
+  train r      bm25 0.2573  dense 0.3580
+    2a_hist3qa__h              164 topics (164 unique)    0.5s
+  train h      bm25 0.2472  dense 0.3738
+    2a_hist3qa__r               66 topics (66 unique)    0.2s
+    2a_hist3qa__h               66 topics (66 unique)    0.2s
+    index: 23,297 docs, 2s (lucene)
+[t2/medicalsciences] indexes ready (2s)
+    2a_hist3qa__r              139 topics (139 unique)    0.4s
+  train r      bm25 0.2087  dense 0.4324
+    2a_hist3qa__h              139 topics (139 unique)    0.4s
+  train h      bm25 0.1795  dense 0.4875
+    2a_hist3qa__r               44 topics (44 unique)    0.1s
+    2a_hist3qa__h               44 topics (44 unique)    0.1s
+    index: 26,308 docs, 1s (lucene)
+[t2/hardware] indexes ready (2s)
+    2a_hist3qa__r              130 topics (130 unique)    0.4s
+  train r      bm25 0.1962  dense 0.2614
+    2a_hist3qa__h              130 topics (130 unique)    0.4s
+  train h      bm25 0.1711  dense 0.3024
+    2a_hist3qa__r               58 topics (58 unique)    0.2s
+    2a_hist3qa__h               58 topics (58 unique)    0.2s
+    index: 50,220 docs, 2s (lucene)
+[t2/economics] indexes ready (2s)
+    2a_hist3qa__r              196 topics (196 unique)    0.6s
+  train r      bm25 0.4171  dense 0.4117
+    2a_hist3qa__h              196 topics (196 unique)    0.6s
+  train h      bm25 0.4050  dense 0.3672
+    2a_hist3qa__r               92 topics (92 unique)    0.3s
+    2a_hist3qa__h               92 topics (92 unique)    0.3s
+    index: 52,835 docs, 2s (lucene)
+[t2/psychology] indexes ready (2s)
+    2a_hist3qa__r              234 topics (234 unique)    0.7s
+  train r      bm25 0.5565  dense 0.4526
+    2a_hist3qa__h              234 topics (234 unique)    0.7s
+  train h      bm25 0.5200  dense 0.4371
+    2a_hist3qa__r               99 topics (99 unique)    0.3s
+    2a_hist3qa__h               99 topics (99 unique)    0.3s
+    index: 57,359 docs, 2s (lucene)
+[t2/biology] indexes ready (2s)
+    2a_hist3qa__r              247 topics (247 unique)    0.7s
+  train r      bm25 0.6702  dense 0.4554
+    2a_hist3qa__h              247 topics (247 unique)    0.8s
+  train h      bm25 0.6776  dense 0.4361
+    2a_hist3qa__r              115 topics (115 unique)    0.3s
+    2a_hist3qa__h              115 topics (115 unique)    0.3s
+    index: 60,792 docs, 2s (lucene)
+[t2/sustainable_living] indexes ready (2s)
+    2a_hist3qa__r              235 topics (235 unique)    0.7s
+  train r      bm25 0.5310  dense 0.4578
+    2a_hist3qa__h              235 topics (235 unique)    0.7s
+  train h      bm25 0.5163  dense 0.4725
+    2a_hist3qa__r               84 topics (84 unique)    0.3s
+    2a_hist3qa__h               84 topics (84 unique)    0.2s
+    index: 61,961 docs, 2s (lucene)
+[t2/robotics] indexes ready (2s)
+    2a_hist3qa__r              184 topics (184 unique)    0.5s
+  train r      bm25 0.4412  dense 0.3007
+    2a_hist3qa__h              184 topics (184 unique)    0.5s
+  train h      bm25 0.3508  dense 0.2823
+    2a_hist3qa__r               75 topics (75 unique)    0.2s
+    2a_hist3qa__h               75 topics (75 unique)    0.2s
+    index: 121,249 docs, 4s (lucene)
+[t2/earth_science] indexes ready (4s)
+    2a_hist3qa__r              321 topics (321 unique)    1.0s
+  train r      bm25 0.5653  dense 0.3953
+    2a_hist3qa__h              321 topics (321 unique)    1.0s
+  train h      bm25 0.5737  dense 0.3431
+    2a_hist3qa__r              133 topics (133 unique)    0.4s
+    2a_hist3qa__h              133 topics (133 unique)    0.4s
+missing generations: 0; wrote ../research/runs_v13/hist/t2/results.json
+=== exit 0
+=== 13:52:43 D1_SEARCH_DONE
+{'train': 330, 'dev': 858}
+=== 13:54:04 /home/timur_rk/semeval-reteco/.venv/bin/python llm_rerank.py --model qwen3-reranker-0.6b --bits 16 --cond 2a_history_noans --name 2a_history_noans --scores ../research/runs_v13/d2/m0_finals.json --data ../../reteco_data_v11 --kit ../../RETECO/starter_kit --out ../research/runs_v13/rerank
+[2a_history_noans] 23760 pairs over 1188 topics
+  400/23760 pairs, 300 scored in 13s (23.78 pairs/s), total 14s
+  800/23760 pairs, 340 scored in 14s (24.06 pairs/s), total 28s
+  1200/23760 pairs, 300 scored in 14s (22.13 pairs/s), total 42s
+  1600/23760 pairs, 340 scored in 14s (23.68 pairs/s), total 57s
+  2000/23760 pairs, 280 scored in 12s (23.05 pairs/s), total 69s
+  2400/23760 pairs, 300 scored in 13s (22.75 pairs/s), total 82s
+  2800/23760 pairs, 360 scored in 16s (23.05 pairs/s), total 98s
+  3200/23760 pairs, 295 scored in 12s (24.53 pairs/s), total 110s
+  3600/23760 pairs, 340 scored in 13s (26.44 pairs/s), total 123s
+  4000/23760 pairs, 317 scored in 12s (26.73 pairs/s), total 135s
+  4400/23760 pairs, 305 scored in 11s (28.90 pairs/s), total 146s
+  4800/23760 pairs, 219 scored in 5s (40.38 pairs/s), total 152s
+  5200/23760 pairs, 276 scored in 8s (32.86 pairs/s), total 160s
+  5600/23760 pairs, 314 scored in 10s (31.85 pairs/s), total 170s
+  6000/23760 pairs, 274 scored in 9s (31.90 pairs/s), total 179s
+  6400/23760 pairs, 235 scored in 7s (32.57 pairs/s), total 186s
+  6800/23760 pairs, 139 scored in 5s (30.32 pairs/s), total 191s
+   none@20          train 0.5220  dev 0.4908
+   only@10          train 0.4832  dev 0.4484
+   only@20          train 0.4720  dev 0.4174
+   interp@10_w0.1   train 0.5243  dev 0.4940
+   interp@10_w0.2   train 0.5263  dev 0.4945
+   interp@10_w0.3   train 0.5274  dev 0.4935
+   interp@10_w0.4   train 0.5270  dev 0.4907
+   interp@10_w0.5   train 0.5242  dev 0.4864
+   interp@10_w0.6   train 0.5181  dev 0.4814
+   interp@10_w0.7   train 0.5148  dev 0.4716
+   interp@10_w0.8   train 0.5005  dev 0.4648
+   interp@10_w0.9   train 0.4937  dev 0.4570
+   interp@20_w0.1   train 0.5290  dev 0.4949
+   interp@20_w0.2   train 0.5284  dev 0.4965
+   interp@20_w0.3   train 0.5268  dev 0.4963
+   interp@20_w0.4   train 0.5253  dev 0.4939
+   interp@20_w0.5   train 0.5272  dev 0.4907
+   interp@20_w0.6   train 0.5218  dev 0.4805
+   interp@20_w0.7   train 0.5118  dev 0.4666
+   interp@20_w0.8   train 0.4980  dev 0.4522
+   interp@20_w0.9   train 0.4831  dev 0.4356
+== 2a_history_noans: none {'train': 0.522, 'dev': 0.4908} | best on train interp@20_w0.1 {'train': 0.529, 'dev': 0.4949} | train boot {'diff': 0.007, 'ci95': [0.0003, 0.0138], 'p_le_0': 0.0194} | adopted=True | dev boot {'diff': 0.0041, 'ci95': [0.0001, 0.008], 'p_le_0': 0.0214}
+=== exit 0
+=== 13:57:30 D2_RERANK_DONE
+=== 13:57:30 /home/timur_rk/semeval-reteco/.venv/bin/python hybrid.py --track 2 --conditions 2a_hist3qa__r 2a_hist3qa__h --bm25 ../research/runs_v13/hist/t2/bm25/runs --dense ../research/runs_v13/hist/t2/dense/runs --data ../../reteco_data_v11 --kit ../../RETECO/starter_kit --out ../research/runs_v13/hist/t2/hybrid_d1.json
+
+== track 2 2a_hist3qa__r (dense: 2a_hist3qa__r) — train 11 dom, dev 11 dom
+  bm25             train 0.4021  dev 0.3904   kind=bm25
+  dense            train 0.3896  dev 0.3446   kind=dense
+  rerank           train 0.4027  dev 0.3547   kind=rerank
+  linear*          train 0.4385  dev 0.4030   kind=linear|kb=100|kd=100|norm=zscore|alpha=0.5
+  rrf*             train 0.4270  dev 0.3954   kind=rrf|kb=50|kd=50|c=10
+  pool_rerank*     train 0.3896  dev 0.3446   kind=pool_rerank|kb=100|kd=100
+  rrf_c60_100+100  train 0.4158  dev 0.3840   kind=rrf|kb=100|kd=100|c=60
+  dev linear* - bm25: {'diff': 0.0127, 'ci95': [0.0005, 0.0249], 'p_le_0': 0.0206}
+  dev rrf* - bm25: {'diff': 0.0051, 'ci95': [-0.0077, 0.0179], 'p_le_0': 0.2169}
+  dev linear* - rerank: {'diff': 0.0484, 'ci95': [0.0343, 0.0621], 'p_le_0': 0.0}
+  dev dense - bm25: {'diff': -0.0457, 'ci95': [-0.0662, -0.0256], 'p_le_0': 1.0}
+  dev rerank - bm25: {'diff': -0.0357, 'ci95': [-0.0555, -0.016], 'p_le_0': 0.9998}
+  dev linear* - dense: {'diff': 0.0584, 'ci95': [0.0433, 0.0731], 'p_le_0': 0.0}
+
+== track 2 2a_hist3qa__h (dense: 2a_hist3qa__h) — train 11 dom, dev 11 dom
+  bm25             train 0.3814  dev 0.3770   kind=bm25
+  dense            train 0.3939  dev 0.3457   kind=dense
+  rerank           train 0.4059  dev 0.3689   kind=rerank
+  linear*          train 0.4433  dev 0.4097   kind=linear|kb=100|kd=100|norm=zscore|alpha=0.6
+  rrf*             train 0.4297  dev 0.3989   kind=rrf|kb=50|kd=50|c=10
+  pool_rerank*     train 0.3939  dev 0.3457   kind=pool_rerank|kb=100|kd=100
+  rrf_c60_100+100  train 0.4150  dev 0.3836   kind=rrf|kb=100|kd=100|c=60
+  dev linear* - bm25: {'diff': 0.0327, 'ci95': [0.0172, 0.0478], 'p_le_0': 0.0}
+  dev rrf* - bm25: {'diff': 0.0219, 'ci95': [0.0084, 0.0352], 'p_le_0': 0.0009}
+  dev linear* - rerank: {'diff': 0.0408, 'ci95': [0.0266, 0.0548], 'p_le_0': 0.0}
+  dev dense - bm25: {'diff': -0.0313, 'ci95': [-0.0543, -0.0087], 'p_le_0': 0.998}
+  dev rerank - bm25: {'diff': -0.0081, 'ci95': [-0.0304, 0.0139], 'p_le_0': 0.7619}
+  dev linear* - dense: {'diff': 0.064, 'ci95': [0.0491, 0.0792], 'p_le_0': 0.0}
+wrote ../research/runs_v13/hist/t2/hybrid_d1.json
+=== exit 0
+=== 14:01:39 attempt 1: --track 2 --conditions 2a_hist3qa__r --query-cond 2a_hist3qa --name d1_2ah_r --hybrid ../research/runs_v13/hist/t2/hybrid_d1.json --bm25 ../research/runs_v13/hist/t2/bm25/runs --dense ../research/runs_v13/hist/t2/dense/runs --save-scores ../research/runs_v13/scores/d1_2ah_r.json
+  [2a_hist3qa__r] docs 779/779 (91s)
+  [2a_hist3qa__r] 779 docs + 0 queries in 91s
+== t2 2a_hist3qa__r: none train 0.4511 dev 0.403 | best on train ('top', 50): train 0.5689 dev 0.5267 train boot {'diff': 0.1178, 'ci95': [0.086, 0.1497], 'p_le_0': 0.0}
+   none=0: train 0.4511  dev 0.403
+   top=10: train 0.51  dev 0.4556
+   top=20: train 0.5459  dev 0.4987
+   top=50: train 0.5689  dev 0.5267
+   interp=0.1: train 0.4663  dev 0.4164
+   interp=0.2: train 0.4793  dev 0.4284
+   interp=0.3: train 0.494  dev 0.4409
+   interp=0.4: train 0.5071  dev 0.4545
+   interp=0.5: train 0.5244  dev 0.4705
+   interp=0.6: train 0.5376  dev 0.4834
+   interp=0.7: train 0.5551  dev 0.5008
+   interp=0.8: train 0.5658  dev 0.5165
+   interp=0.9: train 0.5688  dev 0.5296
+=== 14:03:20 attempt 1: --track 2 --conditions 2a_hist3qa__h --query-cond 2a_hist3qa --name d1_2ah_h --hybrid ../research/runs_v13/hist/t2/hybrid_d1.json --bm25 ../research/runs_v13/hist/t2/bm25/runs --dense ../research/runs_v13/hist/t2/dense/runs --save-scores ../research/runs_v13/scores/d1_2ah_h.json
+  [2a_hist3qa__h] docs 494/494 (68s)
+  [2a_hist3qa__h] 494 docs + 0 queries in 68s
+== t2 2a_hist3qa__h: none train 0.4531 dev 0.4097 | best on train ('top', 50): train 0.5573 dev 0.5247 train boot {'diff': 0.1043, 'ci95': [0.0751, 0.1333], 'p_le_0': 0.0}
+   none=0: train 0.4531  dev 0.4097
+   top=10: train 0.495  dev 0.454
+   top=20: train 0.5315  dev 0.4959
+   top=50: train 0.5573  dev 0.5247
+   interp=0.1: train 0.4673  dev 0.4198
+   interp=0.2: train 0.4738  dev 0.432
+   interp=0.3: train 0.4873  dev 0.4411
+   interp=0.4: train 0.4988  dev 0.456
+   interp=0.5: train 0.5162  dev 0.4729
+   interp=0.6: train 0.5313  dev 0.4875
+   interp=0.7: train 0.5432  dev 0.5015
+   interp=0.8: train 0.5502  dev 0.5189
+   interp=0.9: train 0.555  dev 0.5274
+=== 14:04:38 attempt 1: --track 2 --conditions 2a_current__r --query-cond 2a_current --name d1_2a_r --hybrid ../research/runs_v13/qexp/t2/hybrid_2a_current.json --bm25 ../research/runs_v13/qexp/t2/bm25/runs --dense ../research/runs_v13/qexp/t2/dense/runs --save-scores ../research/runs_v13/scores/d1_2a_r.json
+  [2a_current__r] docs 1160/1160 (141s)
+  [2a_current__r] 1160 docs + 0 queries in 141s
+== t2 2a_current__r: none train 0.3179 dev 0.2725 | best on train ('interp', 0.9): train 0.4106 dev 0.3762 train boot {'diff': 0.0928, 'ci95': [0.0666, 0.1188], 'p_le_0': 0.0}
+   none=0: train 0.3179  dev 0.2725
+   top=10: train 0.353  dev 0.3207
+   top=20: train 0.3888  dev 0.3578
+   top=50: train 0.4032  dev 0.3726
+   interp=0.1: train 0.329  dev 0.2869
+   interp=0.2: train 0.3388  dev 0.2998
+   interp=0.3: train 0.3535  dev 0.315
+   interp=0.4: train 0.3671  dev 0.3237
+   interp=0.5: train 0.3748  dev 0.3361
+   interp=0.6: train 0.3887  dev 0.3527
+   interp=0.7: train 0.3991  dev 0.361
+   interp=0.8: train 0.4059  dev 0.3701
+   interp=0.9: train 0.4106  dev 0.3762
+=== 14:07:09 attempt 1: --track 2 --conditions 2a_current__h --query-cond 2a_current --name d1_2a_h --hybrid ../research/runs_v13/qexp/t2/hybrid_2a_current.json --bm25 ../research/runs_v13/qexp/t2/bm25/runs --dense ../research/runs_v13/qexp/t2/dense/runs --save-scores ../research/runs_v13/scores/d1_2a_h.json
+  [2a_current__h] docs 944/944 (123s)
+  [2a_current__h] 944 docs + 0 queries in 123s
+== t2 2a_current__h: none train 0.3361 dev 0.2918 | best on train ('interp', 0.8): train 0.4187 dev 0.3699 train boot {'diff': 0.0826, 'ci95': [0.0621, 0.103], 'p_le_0': 0.0}
+   none=0: train 0.3361  dev 0.2918
+   top=10: train 0.3716  dev 0.3229
+   top=20: train 0.3894  dev 0.3576
+   top=50: train 0.4018  dev 0.3708
+   interp=0.1: train 0.3484  dev 0.3017
+   interp=0.2: train 0.356  dev 0.3089
+   interp=0.3: train 0.3678  dev 0.322
+   interp=0.4: train 0.3788  dev 0.3347
+   interp=0.5: train 0.3874  dev 0.3477
+   interp=0.6: train 0.3972  dev 0.3587
+   interp=0.7: train 0.408  dev 0.3669
+   interp=0.8: train 0.4187  dev 0.3699
+   interp=0.9: train 0.415  dev 0.373
+=== 14:09:22 D1_T2_DONE
+=== rule 21 best point: 2a_hist3qa__r21k1w1
+=== 14:11:02 attempt 1: --track 2 --conditions 2a_hist3qa__r21k1w1 --query-cond 2a_hist3qa --name r21_best --hybrid ../research/runs_v13/r21/hybrid.json --bm25 ../research/runs_v13/r21/bm25/runs --dense ../research/runs_v13/r21/dense/runs --save-scores ../research/runs_v13/scores/r21_best.json
+  [2a_hist3qa__r21k1w1] docs 5/5 (16s)
+  [2a_hist3qa__r21k1w1] 5 docs + 0 queries in 16s
+== t2 2a_hist3qa__r21k1w1: none train 0.5143 dev 0.4582 | best on train ('interp', 0.9): train 0.5835 dev 0.5463 train boot {'diff': 0.0691, 'ci95': [0.0435, 0.0944], 'p_le_0': 0.0}
+   none=0: train 0.5143  dev 0.4582
+   top=10: train 0.5396  dev 0.4953
+   top=20: train 0.5644  dev 0.5301
+   top=50: train 0.5827  dev 0.5423
+   interp=0.1: train 0.5165  dev 0.4688
+   interp=0.2: train 0.5248  dev 0.4804
+   interp=0.3: train 0.5328  dev 0.4903
+   interp=0.4: train 0.5475  dev 0.5023
+   interp=0.5: train 0.5567  dev 0.5132
+   interp=0.6: train 0.5679  dev 0.5236
+   interp=0.7: train 0.5776  dev 0.5319
+   interp=0.8: train 0.5822  dev 0.5371
+   interp=0.9: train 0.5835  dev 0.5463
+=== 14:11:28 R21_RE_DONE
+=== 14:11:28 attempt 1: --track 1 --conditions 1a__r --query-cond 1a --name d1_1a_r --hybrid ../research/runs_v13/qexp/t1/hybrid_1a.json --bm25 ../research/runs_v13/qexp/t1/bm25/runs --dense ../research/runs_v13/qexp/t1/dense/runs --save-scores ../research/runs_v13/scores/d1_1a_r.json
+  [1a__r] docs 1737/1737 (298s)
+  [1a__r] 1737 docs + 0 queries in 298s
+== t1 1a__r: none train 0.2713 dev 0.3003 | best on train ('interp', 0.8): train 0.3164 dev 0.3643 train boot {'diff': 0.0451, 'ci95': [0.025, 0.0658], 'p_le_0': 0.0}
+   none=0: train 0.2713  dev 0.3003
+   top=10: train 0.2704  dev 0.311
+   top=20: train 0.2864  dev 0.339
+   top=50: train 0.2996  dev 0.3493
+   interp=0.1: train 0.2747  dev 0.308
+   interp=0.2: train 0.2823  dev 0.3156
+   interp=0.3: train 0.2911  dev 0.3235
+   interp=0.4: train 0.3016  dev 0.3319
+   interp=0.5: train 0.3113  dev 0.3418
+   interp=0.6: train 0.313  dev 0.3451
+   interp=0.7: train 0.3152  dev 0.3601
+   interp=0.8: train 0.3164  dev 0.3643
+   interp=0.9: train 0.3116  dev 0.3607
+=== 14:16:33 attempt 1: --track 1 --conditions 1b_query+step__r --query-cond 1b_query+step --name d1_1b_r --hybrid ../research/runs_v13/qexp/t1/hybrid_1b.json --bm25 ../research/runs_v13/qexp/t1/bm25/runs --dense ../research/runs_v13/qexp/t1/dense/runs --save-scores ../research/runs_v13/scores/d1_1b_r.json
+  [1b_query+step__r] docs 2000/2768 (359s)
+  [1b_query+step__r] docs 2768/2768 (485s)
+  [1b_query+step__r] 2768 docs + 0 queries in 486s
+== t1 1b_query+step__r: none train 0.3144 dev 0.3284 | best on train ('interp', 0.8): train 0.3829 dev 0.3977 train boot {'diff': 0.0685, 'ci95': [0.046, 0.0912], 'p_le_0': 0.0}
+   none=0: train 0.3144  dev 0.3284
+   top=10: train 0.3333  dev 0.351
+   top=20: train 0.356  dev 0.3752
+   top=50: train 0.3537  dev 0.3902
+   interp=0.1: train 0.3215  dev 0.3367
+   interp=0.2: train 0.3292  dev 0.3465
+   interp=0.3: train 0.3403  dev 0.354
+   interp=0.4: train 0.3512  dev 0.3654
+   interp=0.5: train 0.3619  dev 0.3787
+   interp=0.6: train 0.3716  dev 0.3922
+   interp=0.7: train 0.3747  dev 0.3995
+   interp=0.8: train 0.3829  dev 0.3977
+   interp=0.9: train 0.3719  dev 0.3914
+=== 14:24:50 attempt 1: --track 1 --conditions 1a__h --query-cond 1a --name d1_1a_h --hybrid ../research/runs_v13/qexp/t1/hybrid_1a.json --bm25 ../research/runs_v13/qexp/t1/bm25/runs --dense ../research/runs_v13/qexp/t1/dense/runs --save-scores ../research/runs_v13/scores/d1_1a_h.json
+  [1a__h] docs 1594/1594 (257s)
+  [1a__h] 1594 docs + 0 queries in 257s
+== t1 1a__h: none train 0.2646 dev 0.2953 | best on train ('interp', 0.8): train 0.3116 dev 0.3522 train boot {'diff': 0.047, 'ci95': [0.0279, 0.0667], 'p_le_0': 0.0}
+   none=0: train 0.2646  dev 0.2953
+   top=10: train 0.273  dev 0.3075
+   top=20: train 0.2913  dev 0.3253
+   top=50: train 0.2927  dev 0.3317
+   interp=0.1: train 0.2703  dev 0.3039
+   interp=0.2: train 0.275  dev 0.3132
+   interp=0.3: train 0.2824  dev 0.3205
+   interp=0.4: train 0.2908  dev 0.3287
+   interp=0.5: train 0.2961  dev 0.3341
+   interp=0.6: train 0.302  dev 0.3458
+   interp=0.7: train 0.3085  dev 0.347
+   interp=0.8: train 0.3116  dev 0.3522
+   interp=0.9: train 0.3073  dev 0.3522
+=== 14:29:14 attempt 1: --track 1 --conditions 1b_query+step__h --query-cond 1b_query+step --name d1_1b_h --hybrid ../research/runs_v13/qexp/t1/hybrid_1b.json --bm25 ../research/runs_v13/qexp/t1/bm25/runs --dense ../research/runs_v13/qexp/t1/dense/runs --save-scores ../research/runs_v13/scores/d1_1b_h.json
+  [1b_query+step__h] docs 2000/2232 (326s)
+  [1b_query+step__h] docs 2232/2232 (359s)
+  [1b_query+step__h] 2232 docs + 0 queries in 359s
+== t1 1b_query+step__h: none train 0.3282 dev 0.3341 | best on train ('interp', 0.8): train 0.3693 dev 0.4001 train boot {'diff': 0.0411, 'ci95': [0.0191, 0.0631], 'p_le_0': 0.0001}
+   none=0: train 0.3282  dev 0.3341
+   top=10: train 0.322  dev 0.3433
+   top=20: train 0.3388  dev 0.3578
+   top=50: train 0.3438  dev 0.3941
+   interp=0.1: train 0.3347  dev 0.3396
+   interp=0.2: train 0.3431  dev 0.3465
+   interp=0.3: train 0.3506  dev 0.3624
+   interp=0.4: train 0.3554  dev 0.3701
+   interp=0.5: train 0.36  dev 0.3815
+   interp=0.6: train 0.3641  dev 0.3901
+   interp=0.7: train 0.3649  dev 0.3976
+   interp=0.8: train 0.3693  dev 0.4001
+   interp=0.9: train 0.3645  dev 0.4016
+=== 14:35:25 ALLDONE 2791 s

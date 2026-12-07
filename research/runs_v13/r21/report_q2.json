@@ -1,0 +1,1137 @@
+{
+ "base_hybrid": {
+  "cfg": {
+   "kind": "linear",
+   "kb": 100,
+   "kd": 100,
+   "norm": "zscore",
+   "alpha": 0.6
+  },
+  "train": 0.5112,
+  "dev": 0.4601
+ },
+ "grid": {
+  "2a_hist3qa__r21k1w1": {
+   "k": 1,
+   "w_q": 1,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.6
+   },
+   "train": 0.508,
+   "dev": 0.4582,
+   "bm25_train": 0.4578,
+   "bm25_dev": 0.45,
+   "dense_train": 0.4484,
+   "dense_dev": 0.3964,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0062,
+     -0.0003
+    ],
+    "p_le_0": 0.9845
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0019,
+    "ci95": [
+     -0.0062,
+     0.0023
+    ],
+    "p_le_0": 0.8138
+   }
+  },
+  "2a_hist3qa__r21k1w2": {
+   "k": 1,
+   "w_q": 2,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.6
+   },
+   "train": 0.5042,
+   "dev": 0.454,
+   "bm25_train": 0.4578,
+   "bm25_dev": 0.45,
+   "dense_train": 0.4243,
+   "dense_dev": 0.3769,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.007,
+    "ci95": [
+     -0.0117,
+     -0.0022
+    ],
+    "p_le_0": 0.9986
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0061,
+    "ci95": [
+     -0.0129,
+     0.0007
+    ],
+    "p_le_0": 0.9598
+   }
+  },
+  "2a_hist3qa__r21k1w4": {
+   "k": 1,
+   "w_q": 4,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.5
+   },
+   "train": 0.4972,
+   "dev": 0.4594,
+   "bm25_train": 0.4578,
+   "bm25_dev": 0.45,
+   "dense_train": 0.3795,
+   "dense_dev": 0.3329,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.0141,
+    "ci95": [
+     -0.02,
+     -0.0082
+    ],
+    "p_le_0": 1.0
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0007,
+    "ci95": [
+     -0.0095,
+     0.0083
+    ],
+    "p_le_0": 0.5654
+   }
+  },
+  "2a_hist3qa__r21k2w1": {
+   "k": 2,
+   "w_q": 1,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.6
+   },
+   "train": 0.5063,
+   "dev": 0.4576,
+   "bm25_train": 0.4582,
+   "bm25_dev": 0.4492,
+   "dense_train": 0.4484,
+   "dense_dev": 0.3964,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.005,
+    "ci95": [
+     -0.0084,
+     -0.0016
+    ],
+    "p_le_0": 0.998
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0025,
+    "ci95": [
+     -0.0072,
+     0.0023
+    ],
+    "p_le_0": 0.8486
+   }
+  },
+  "2a_hist3qa__r21k2w2": {
+   "k": 2,
+   "w_q": 2,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.6
+   },
+   "train": 0.5014,
+   "dev": 0.4514,
+   "bm25_train": 0.4582,
+   "bm25_dev": 0.4492,
+   "dense_train": 0.4243,
+   "dense_dev": 0.3769,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.0098,
+    "ci95": [
+     -0.0147,
+     -0.0049
+    ],
+    "p_le_0": 1.0
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0088,
+    "ci95": [
+     -0.0165,
+     -0.001
+    ],
+    "p_le_0": 0.9868
+   }
+  },
+  "2a_hist3qa__r21k2w4": {
+   "k": 2,
+   "w_q": 4,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.5
+   },
+   "train": 0.4929,
+   "dev": 0.458,
+   "bm25_train": 0.4582,
+   "bm25_dev": 0.4492,
+   "dense_train": 0.3795,
+   "dense_dev": 0.3329,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.0183,
+    "ci95": [
+     -0.0246,
+     -0.0122
+    ],
+    "p_le_0": 1.0
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0022,
+    "ci95": [
+     -0.0116,
+     0.0075
+    ],
+    "p_le_0": 0.6676
+   }
+  },
+  "2a_hist3qa__r21k4w1": {
+   "k": 4,
+   "w_q": 1,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.6
+   },
+   "train": 0.5033,
+   "dev": 0.4541,
+   "bm25_train": 0.4516,
+   "bm25_dev": 0.4419,
+   "dense_train": 0.4484,
+   "dense_dev": 0.3964,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.008,
+    "ci95": [
+     -0.0123,
+     -0.0036
+    ],
+    "p_le_0": 1.0
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.006,
+    "ci95": [
+     -0.0121,
+     0.0
+    ],
+    "p_le_0": 0.975
+   }
+  },
+  "2a_hist3qa__r21k4w2": {
+   "k": 4,
+   "w_q": 2,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.6
+   },
+   "train": 0.4955,
+   "dev": 0.4476,
+   "bm25_train": 0.4516,
+   "bm25_dev": 0.4419,
+   "dense_train": 0.4243,
+   "dense_dev": 0.3769,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.0157,
+    "ci95": [
+     -0.0213,
+     -0.0102
+    ],
+    "p_le_0": 1.0
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0126,
+    "ci95": [
+     -0.0211,
+     -0.0039
+    ],
+    "p_le_0": 0.9976
+   }
+  },
+  "2a_hist3qa__r21k4w4": {
+   "k": 4,
+   "w_q": 4,
+   "cfg": {
+    "kind": "linear",
+    "kb": 100,
+    "kd": 100,
+    "norm": "zscore",
+    "alpha": 0.5
+   },
+   "train": 0.4861,
+   "dev": 0.4519,
+   "bm25_train": 0.4516,
+   "bm25_dev": 0.4419,
+   "dense_train": 0.3795,
+   "dense_dev": 0.3329,
+   "delta_train_vs_base_hybrid": {
+    "diff": -0.0252,
+    "ci95": [
+     -0.0318,
+     -0.0186
+    ],
+    "p_le_0": 1.0
+   },
+   "delta_dev_vs_base_hybrid": {
+    "diff": -0.0082,
+    "ci95": [
+     -0.0184,
+     0.002
+    ],
+    "p_le_0": 0.9435
+   }
+  }
+ },
+ "best_point": "2a_hist3qa__r21k1w1",
+ "final": {
+  "train": {
+   "best": 0.5814,
+   "best_ci": [
+    0.5447,
+    0.6174
+   ],
+   "base": 0.583,
+   "base_ci": [
+    0.5467,
+    0.6181
+   ],
+   "best_hybrid_pool50": 0.5143,
+   "delta": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0116,
+     0.008
+    ],
+    "p_le_0": 0.6208
+   }
+  },
+  "dev": {
+   "best": 0.5408,
+   "best_ci": [
+    0.5172,
+    0.5639
+   ],
+   "base": 0.5475,
+   "base_ci": [
+    0.5241,
+    0.5711
+   ],
+   "best_hybrid_pool50": 0.4582,
+   "delta": {
+    "diff": -0.0067,
+    "ci95": [
+     -0.0137,
+     0.0004
+    ],
+    "p_le_0": 0.9685
+   },
+   "groups_mean_over_turns": {
+    "first": {
+     "n": 211,
+     "best": 0.5188,
+     "base": 0.5213
+    },
+    "recycled": {
+     "n": 568,
+     "best": 0.6282,
+     "base": 0.6371
+    },
+    "new": {
+     "n": 79,
+     "best": 0.393,
+     "base": 0.3759
+    }
+   }
+  },
+  "reasonembed_way": "interp=0.9",
+  "adopted": false
+ },
+ "dev_groups_hybrid": {
+  "base (one vector)": {
+   "first": {
+    "n": 211,
+    "mean": 0.4195
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5556
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.3151
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3149
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.7215
+   }
+  },
+  "k1 w1": {
+   "first": {
+    "n": 211,
+    "mean": 0.4195
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.553
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.3099
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3186
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6835
+   }
+  },
+  "k1 w2": {
+   "first": {
+    "n": 211,
+    "mean": 0.4217
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5424
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.3028
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3326
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6709
+   }
+  },
+  "k1 w4": {
+   "first": {
+    "n": 211,
+    "mean": 0.4314
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5556
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.2975
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3362
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6203
+   }
+  },
+  "k2 w1": {
+   "first": {
+    "n": 211,
+    "mean": 0.4182
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5522
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.3081
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3264
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6709
+   }
+  },
+  "k2 w2": {
+   "first": {
+    "n": 211,
+    "mean": 0.4165
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5402
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.2993
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3368
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6709
+   }
+  },
+  "k2 w4": {
+   "first": {
+    "n": 211,
+    "mean": 0.4243
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5552
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.294
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3434
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6203
+   }
+  },
+  "k4 w1": {
+   "first": {
+    "n": 211,
+    "mean": 0.4166
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5456
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.2993
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.332
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6582
+   }
+  },
+  "k4 w2": {
+   "first": {
+    "n": 211,
+    "mean": 0.4144
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5336
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.2958
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3431
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6329
+   }
+  },
+  "k4 w4": {
+   "first": {
+    "n": 211,
+    "mean": 0.4202
+   },
+   "recycled": {
+    "n": 568,
+    "mean": 0.5445
+   },
+   "pull10_recycled": {
+    "n": 568,
+    "mean": 0.2887
+   },
+   "new": {
+    "n": 79,
+    "mean": 0.3466
+   },
+   "pull10_new": {
+    "n": 79,
+    "mean": 0.6076
+   }
+  }
+ },
+ "pull": {
+  "definition": "Track 2, turns with turn >= 2. A \"pull at k\": the top k of the run holds a document that is gold for an EARLIER turn\nof the same conversation but not gold for the current turn (\"earlier-turn gold\"). Earlier turns' gold is read here\nonly, for the analysis; no system reads it. Recycled gold = the current gold shares a document with an earlier turn's\ngold; new gold = it does not.",
+  "runs": {
+   "2a_history (Hb+RE)": {
+    "turns_ge2": 647,
+    "pull3": {
+     "n": 647,
+     "share": 0.255
+    },
+    "pull10": {
+     "n": 647,
+     "share": 0.3957
+    },
+    "pull3_macro": 0.2336,
+    "pull10_macro": 0.3834,
+    "mean_pulled_docs_top10": 0.662,
+    "ndcg_all_ge2": {
+     "n": 647,
+     "ndcg10": 0.6052
+    },
+    "ndcg_with_pull3": {
+     "n": 165,
+     "ndcg10": 0.5477
+    },
+    "ndcg_without_pull3": {
+     "n": 482,
+     "ndcg10": 0.6249
+    },
+    "ndcg_with_pull10": {
+     "n": 256,
+     "ndcg10": 0.5736
+    },
+    "ndcg_without_pull10": {
+     "n": 391,
+     "ndcg10": 0.6258
+    },
+    "by_gold": {
+     "recycled": {
+      "pull3": {
+       "n": 568,
+       "share": 0.2077
+      },
+      "pull10": {
+       "n": 568,
+       "share": 0.3433
+      },
+      "ndcg_with_pull10": {
+       "n": 195,
+       "ndcg10": 0.6306
+      },
+      "ndcg_without_pull10": {
+       "n": 373,
+       "ndcg10": 0.6405
+      },
+      "ndcg_with_pull3": {
+       "n": 118,
+       "ndcg10": 0.6103
+      },
+      "ndcg_without_pull3": {
+       "n": 450,
+       "ndcg10": 0.6441
+      }
+     },
+     "new": {
+      "pull3": {
+       "n": 79,
+       "share": 0.5949
+      },
+      "pull10": {
+       "n": 79,
+       "share": 0.7722
+      },
+      "ndcg_with_pull10": {
+       "n": 61,
+       "ndcg10": 0.3915
+      },
+      "ndcg_without_pull10": {
+       "n": 18,
+       "ndcg10": 0.3231
+      },
+      "ndcg_with_pull3": {
+       "n": 47,
+       "ndcg10": 0.3905
+      },
+      "ndcg_without_pull3": {
+       "n": 32,
+       "ndcg10": 0.3545
+      }
+     }
+    },
+    "labelled_2a_errors": {
+     "in_turns_ge2": 10,
+     "of": 15,
+     "pull3": 3,
+     "pull10": 4,
+     "topics_pull10": [
+      "biology/6_turn_5",
+      "earth_science/106_turn_3",
+      "hardware/ex_15430_turn_4",
+      "law/ex_106319_turn_4"
+     ]
+    }
+   },
+   "rule 21: separate vectors k1 w1 + RE": {
+    "turns_ge2": 647,
+    "pull3": {
+     "n": 647,
+     "share": 0.255
+    },
+    "pull10": {
+     "n": 647,
+     "share": 0.3988
+    },
+    "pull3_macro": 0.2357,
+    "pull10_macro": 0.3862,
+    "mean_pulled_docs_top10": 0.665,
+    "ndcg_all_ge2": {
+     "n": 647,
+     "ndcg10": 0.6039
+    },
+    "ndcg_with_pull3": {
+     "n": 165,
+     "ndcg10": 0.5422
+    },
+    "ndcg_without_pull3": {
+     "n": 482,
+     "ndcg10": 0.6251
+    },
+    "ndcg_with_pull10": {
+     "n": 258,
+     "ndcg10": 0.573
+    },
+    "ndcg_without_pull10": {
+     "n": 389,
+     "ndcg10": 0.6245
+    },
+    "by_gold": {
+     "recycled": {
+      "pull3": {
+       "n": 568,
+       "share": 0.2077
+      },
+      "pull10": {
+       "n": 568,
+       "share": 0.3468
+      },
+      "ndcg_with_pull10": {
+       "n": 197,
+       "ndcg10": 0.63
+      },
+      "ndcg_without_pull10": {
+       "n": 371,
+       "ndcg10": 0.639
+      },
+      "ndcg_with_pull3": {
+       "n": 118,
+       "ndcg10": 0.6063
+      },
+      "ndcg_without_pull3": {
+       "n": 450,
+       "ndcg10": 0.6436
+      }
+     },
+     "new": {
+      "pull3": {
+       "n": 79,
+       "share": 0.5949
+      },
+      "pull10": {
+       "n": 79,
+       "share": 0.7722
+      },
+      "ndcg_with_pull10": {
+       "n": 61,
+       "ndcg10": 0.3891
+      },
+      "ndcg_without_pull10": {
+       "n": 18,
+       "ndcg10": 0.3255
+      },
+      "ndcg_with_pull3": {
+       "n": 47,
+       "ndcg10": 0.3813
+      },
+      "ndcg_without_pull3": {
+       "n": 32,
+       "ndcg10": 0.3649
+      }
+     }
+    },
+    "labelled_2a_errors": {
+     "in_turns_ge2": 10,
+     "of": 15,
+     "pull3": 3,
+     "pull10": 4,
+     "topics_pull10": [
+      "biology/6_turn_5",
+      "earth_science/106_turn_3",
+      "hardware/ex_15430_turn_4",
+      "law/ex_106319_turn_4"
+     ]
+    }
+   },
+   "rule 21: k1 w1 + RE, question twice in the RE query": {
+    "turns_ge2": 647,
+    "pull3": {
+     "n": 647,
+     "share": 0.2365
+    },
+    "pull10": {
+     "n": 647,
+     "share": 0.3864
+    },
+    "pull3_macro": 0.2138,
+    "pull10_macro": 0.3702,
+    "mean_pulled_docs_top10": 0.648,
+    "ndcg_all_ge2": {
+     "n": 647,
+     "ndcg10": 0.5995
+    },
+    "ndcg_with_pull3": {
+     "n": 153,
+     "ndcg10": 0.5333
+    },
+    "ndcg_without_pull3": {
+     "n": 494,
+     "ndcg10": 0.62
+    },
+    "ndcg_with_pull10": {
+     "n": 250,
+     "ndcg10": 0.5855
+    },
+    "ndcg_without_pull10": {
+     "n": 397,
+     "ndcg10": 0.6083
+    },
+    "by_gold": {
+     "recycled": {
+      "pull3": {
+       "n": 568,
+       "share": 0.1954
+      },
+      "pull10": {
+       "n": 568,
+       "share": 0.338
+      },
+      "ndcg_with_pull10": {
+       "n": 192,
+       "ndcg10": 0.6349
+      },
+      "ndcg_without_pull10": {
+       "n": 376,
+       "ndcg10": 0.6248
+      },
+      "ndcg_with_pull3": {
+       "n": 111,
+       "ndcg10": 0.5859
+      },
+      "ndcg_without_pull3": {
+       "n": 457,
+       "ndcg10": 0.6385
+      }
+     },
+     "new": {
+      "pull3": {
+       "n": 79,
+       "share": 0.5316
+      },
+      "pull10": {
+       "n": 79,
+       "share": 0.7342
+      },
+      "ndcg_with_pull10": {
+       "n": 58,
+       "ndcg10": 0.4219
+      },
+      "ndcg_without_pull10": {
+       "n": 21,
+       "ndcg10": 0.313
+      },
+      "ndcg_with_pull3": {
+       "n": 42,
+       "ndcg10": 0.3945
+      },
+      "ndcg_without_pull3": {
+       "n": 37,
+       "ndcg10": 0.3912
+      }
+     }
+    },
+    "labelled_2a_errors": {
+     "in_turns_ge2": 10,
+     "of": 15,
+     "pull3": 3,
+     "pull10": 4,
+     "topics_pull10": [
+      "biology/6_turn_5",
+      "earth_science/106_turn_3",
+      "hardware/ex_15430_turn_4",
+      "law/ex_106319_turn_4"
+     ]
+    }
+   },
+   "Hb hybrid (pool 50)": {
+    "turns_ge2": 647,
+    "pull3": {
+     "n": 647,
+     "share": 0.2303
+    },
+    "pull10": {
+     "n": 647,
+     "share": 0.3648
+    },
+    "pull3_macro": 0.203,
+    "pull10_macro": 0.3494,
+    "mean_pulled_docs_top10": 0.586,
+    "ndcg_all_ge2": {
+     "n": 647,
+     "ndcg10": 0.5262
+    },
+    "ndcg_with_pull3": {
+     "n": 149,
+     "ndcg10": 0.4982
+    },
+    "ndcg_without_pull3": {
+     "n": 498,
+     "ndcg10": 0.5346
+    },
+    "ndcg_with_pull10": {
+     "n": 236,
+     "ndcg10": 0.5148
+    },
+    "ndcg_without_pull10": {
+     "n": 411,
+     "ndcg10": 0.5328
+    },
+    "by_gold": {
+     "recycled": {
+      "pull3": {
+       "n": 568,
+       "share": 0.1954
+      },
+      "pull10": {
+       "n": 568,
+       "share": 0.3151
+      },
+      "ndcg_with_pull10": {
+       "n": 179,
+       "ndcg10": 0.5727
+      },
+      "ndcg_without_pull10": {
+       "n": 389,
+       "ndcg10": 0.5478
+      },
+      "ndcg_with_pull3": {
+       "n": 111,
+       "ndcg10": 0.5633
+      },
+      "ndcg_without_pull3": {
+       "n": 457,
+       "ndcg10": 0.5538
+      }
+     },
+     "new": {
+      "pull3": {
+       "n": 79,
+       "share": 0.481
+      },
+      "pull10": {
+       "n": 79,
+       "share": 0.7215
+      },
+      "ndcg_with_pull10": {
+       "n": 57,
+       "ndcg10": 0.333
+      },
+      "ndcg_without_pull10": {
+       "n": 22,
+       "ndcg10": 0.2677
+      },
+      "ndcg_with_pull3": {
+       "n": 38,
+       "ndcg10": 0.308
+      },
+      "ndcg_without_pull3": {
+       "n": 41,
+       "ndcg10": 0.3212
+      }
+     }
+    },
+    "labelled_2a_errors": {
+     "in_turns_ge2": 10,
+     "of": 15,
+     "pull3": 3,
+     "pull10": 4,
+     "topics_pull10": [
+      "biology/6_turn_5",
+      "earth_science/106_turn_3",
+      "hardware/ex_15430_turn_4",
+      "law/ex_106319_turn_4"
+     ]
+    }
+   },
+   "rule 21: k1 w1 hybrid (pool 50)": {
+    "turns_ge2": 647,
+    "pull3": {
+     "n": 647,
+     "share": 0.2241
+    },
+    "pull10": {
+     "n": 647,
+     "share": 0.3555
+    },
+    "pull3_macro": 0.1975,
+    "pull10_macro": 0.3405,
+    "mean_pulled_docs_top10": 0.564,
+    "ndcg_all_ge2": {
+     "n": 647,
+     "ndcg10": 0.5244
+    },
+    "ndcg_with_pull3": {
+     "n": 145,
+     "ndcg10": 0.5069
+    },
+    "ndcg_without_pull3": {
+     "n": 502,
+     "ndcg10": 0.5294
+    },
+    "ndcg_with_pull10": {
+     "n": 230,
+     "ndcg10": 0.51
+    },
+    "ndcg_without_pull10": {
+     "n": 417,
+     "ndcg10": 0.5323
+    },
+    "by_gold": {
+     "recycled": {
+      "pull3": {
+       "n": 568,
+       "share": 0.1901
+      },
+      "pull10": {
+       "n": 568,
+       "share": 0.3099
+      },
+      "ndcg_with_pull10": {
+       "n": 176,
+       "ndcg10": 0.5679
+      },
+      "ndcg_without_pull10": {
+       "n": 392,
+       "ndcg10": 0.5463
+      },
+      "ndcg_with_pull3": {
+       "n": 108,
+       "ndcg10": 0.565
+      },
+      "ndcg_without_pull3": {
+       "n": 460,
+       "ndcg10": 0.5502
+      }
+     },
+     "new": {
+      "pull3": {
+       "n": 79,
+       "share": 0.4684
+      },
+      "pull10": {
+       "n": 79,
+       "share": 0.6835
+      },
+      "ndcg_with_pull10": {
+       "n": 54,
+       "ndcg10": 0.3211
+      },
+      "ndcg_without_pull10": {
+       "n": 25,
+       "ndcg10": 0.3132
+      },
+      "ndcg_with_pull3": {
+       "n": 37,
+       "ndcg10": 0.3374
+      },
+      "ndcg_without_pull3": {
+       "n": 42,
+       "ndcg10": 0.302
+      }
+     }
+    },
+    "labelled_2a_errors": {
+     "in_turns_ge2": 10,
+     "of": 15,
+     "pull3": 3,
+     "pull10": 4,
+     "topics_pull10": [
+      "biology/6_turn_5",
+      "earth_science/106_turn_3",
+      "hardware/ex_15430_turn_4",
+      "law/ex_106319_turn_4"
+     ]
+    }
+   }
+  },
+  "pull10_diff_vs_first": {
+   "rule 21: separate vectors k1 w1 + RE": {
+    "diff": 0.0028,
+    "ci95": [
+     0.0,
+     0.0074
+    ],
+    "p_le_0": 0.1342
+   },
+   "rule 21: k1 w1 + RE, question twice in the RE query": {
+    "diff": -0.0131,
+    "ci95": [
+     -0.0271,
+     -0.001
+    ],
+    "p_le_0": 0.9831
+   },
+   "Hb hybrid (pool 50)": {
+    "diff": -0.034,
+    "ci95": [
+     -0.0626,
+     -0.0057
+    ],
+    "p_le_0": 0.991
+   },
+   "rule 21: k1 w1 hybrid (pool 50)": {
+    "diff": -0.0428,
+    "ci95": [
+     -0.071,
+     -0.0152
+    ],
+    "p_le_0": 0.9988
+   }
+  }
+ }
+}
