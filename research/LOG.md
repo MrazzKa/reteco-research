@@ -2629,3 +2629,33 @@ reading: without answers, as with them, ReasonEmbed gives the largest dev step (
   largest train step (+0.117 vs +0.086); the LLM step is larger without answers (+0.038 vs +0.025 dev: with no answers
   in the history the LLM has more to add), the reranker is small in both (+0.004 / +0.003). Same ranking of the stages.
 time: estimate ~45 min / actual ~25 min (GPU 4 min).
+
+## 2026-12-07 13:48–14:13 — rule 21 result: more weight to the current question — **not adopted** (no point beats Hb)
+commands: `queue_1207b.sh` → `rule21_search.py` (2.5 min: 3 BM25 texts k ∈ {1, 2, 4} and 3 dense vectors w_q ∈ {1, 2,
+  4}, all 2,971 turns, 0 missing generations, 707 turns with empty H = first turns; check: the k = 1 BM25 run is
+  byte-identical to the current Hb BM25 run); `queue_1207c.sh` → `hybrid.py` over the 9 points (fusion re-tuned on full
+  train per point, 19.5 min CPU); ReasonEmbed over the best point (`reason_rerank.py --name r21_best`, rule-8 grid on
+  the train subsample); `r21_report.py` → `r21/report.json`; `pull_back.py` → `d3/pull_r21.json`.
+hybrid stage (full train / dev; base Hb one vector for q = c + H: z-score α 0.6, 0.5112 / 0.4601), Δ train [95% CI]:
+  k1 w1 0.5080 / 0.4582 Δ −0.0033 [−0.006, −0.000] · k1 w2 0.5042 / 0.4540 −0.0070 · k1 w4 0.4972 / 0.4594 −0.0141
+  k2 w1 0.5063 / 0.4576 −0.0050 · k2 w2 0.5014 / 0.4514 −0.0098 · k2 w4 0.4929 / 0.4580 −0.0183
+  k4 w1 0.5033 / 0.4541 −0.0080 · k4 w2 0.4955 / 0.4476 −0.0157 · k4 w4 0.4861 / 0.4519 −0.0252
+  (all train Δ intervals below 0). Parts: BM25 k1 / k2 / k4 train 0.4578 / 0.4582 / 0.4516; dense w1 / w2 / w4 train
+  0.4484 / 0.4243 / 0.3795 (the one-vector Hb dense: 0.4593) — the current question's own vector is the weakest part.
+  Separate vectors at w_q 1, k 1 vs the one-vector hybrid: −0.0033 train / −0.0019 dev (splitting q into c and H alone
+  costs a little: the encoder reads c and H better together than as an average).
+best point (full-train hybrid) = k1 w1 → + ReasonEmbed (interp 0.9, chosen on the subsample): train sub 0.5835 vs
+  `2a_history` 0.5830, Δ **+0.0004 [−0.0048, +0.0051]** → **not adopted** (margin +0.005 not met); dev (once) 0.5463
+  vs 0.5475, Δ −0.0012 [−0.0037, +0.0011]; dev by group: first 0.5213 = 0.5213, recycled 0.6358 vs 0.6371, new 0.3746
+  vs 0.3759. Submission unchanged (`2a_history_rr`); no reranker / M0 follow-up (the rule required adoption first).
+pull (D3a definition, dev): hybrid stage base 0.365 → k1 w1 0.355 (new-gold turns 0.722 → 0.684); after ReasonEmbed
+  0.396 → 0.399 (new 0.772 → 0.772): ReasonEmbed (query = the Hb history body, unchanged) puts the pull back.
+analysis on dev (no choice; mean over turns, hybrid stage): more weight lowers the pull on new-gold turns (pull@10 base
+  0.722 → k1 w4 0.620 → k4 w4 0.608) and raises their nDCG (0.315 → 0.336 → 0.347; 79 turns), while recycled-gold
+  turns (568) stay or drop (0.556 → 0.556 → 0.545) — and on full train every weighted point loses. The trade-off
+  is real but small: new-gold turns are 9% of dev turns.
+reading: the "pull" cannot be removed at the hybrid stage by up-weighting the question: the current question alone is
+  a weak query (dense w4 −0.07 train), most later turns re-use earlier gold, and ReasonEmbed re-introduces the
+  history anyway. If the pull is to be attacked, it has to be in the ReasonEmbed query / reranker (the stages that
+  add +0.03 / +0.02 of pull, D3a) — the RE-query variant below is a first look.
+time: estimate ~1 h of the D3 budget / actual 25 min (+ 20 min CPU hybrid in the background).

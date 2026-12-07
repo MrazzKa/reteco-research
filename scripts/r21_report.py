@@ -20,7 +20,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bm25s_run import ndcg_fn  # noqa: E402
 from dense_index import T2  # noqa: E402
 from final_1110 import macro_ci  # noqa: E402
-from hybrid import bootstrap, qrels_for  # noqa: E402
+from hybrid import Query, bootstrap, qrels_for, read_run  # noqa: E402
+from tie_study import fused, order  # noqa: E402
+import tiebreak  # noqa: E402
 
 TURN = re.compile(r"^(.*)_turn_(\d+)$")
 BASE_HYB = ("hist/t2/hybrid.json", "2a_hist3qa__q+r+h")
@@ -121,6 +123,34 @@ def main():
         print(f"best point {best}: final train {fin['train']['best']:.4f} vs base {fin['train']['base']:.4f} "
               f"Δ {d}  dev {fin['dev']['best']:.4f} vs {fin['dev']['base']:.4f} Δ {fin['dev']['delta']}  "
               f"adopted={fin['adopted']}  groups {fin['dev']['groups_mean_over_turns']}", flush=True)
+    # analysis: every grid point (and the base hybrid) on dev by turn group, with the pull share at the hybrid stage
+    tiebreak.set_mode("sha1")
+    pts = {"base (one vector)": (f"{R}/hist/t2/bm25/runs", BASE_HYB[1], f"{R}/hist/t2/dense/runs", base["dense_condition"],
+                                 base["systems"]["linear*"]["cfg"])}
+    for cond, x in rep["grid"].items():
+        pts[f"k{x['k']} w{x['w_q']}"] = (f"{R}/r21/bm25/runs", cond, f"{R}/r21/dense/runs", hyb[cond]["dense_condition"], x["cfg"])
+    gstat = {}
+    for lab, (bd, bc, dd, dc, cfg) in pts.items():
+        acc = defaultdict(list)
+        for dom in T2:
+            gold = qrels_for(a.data, 2, dom, "dev", "2a_current")
+            g = groups(a.data, dom, "dev")
+            bm = read_run(f"{bd}/t2_{dom}_dev_{bc}.tsv")
+            de = read_run(f"{dd}/t2_{dom}_dev_{dc}.tsv")
+            conv = defaultdict(dict)
+            for q in gold:
+                m_ = TURN.match(q)
+                conv[m_.group(1)][int(m_.group(2))] = q
+            for turns in conv.values():
+                for t, q in turns.items():
+                    lst = [d for d, _ in order(fused(Query(bm.get(q, []), de.get(q, [])), cfg))][:10]
+                    acc[g[q]].append(ndcg(lst, gold[q], 10))
+                    if t >= 2:
+                        earlier = set().union(*[gold[turns[u]] for u in turns if u < t]) - gold[q]
+                        acc["pull10_" + g[q]].append(float(bool(set(lst) & earlier)))
+        gstat[lab] = {k: {"n": len(v), "mean": round(sum(v) / len(v), 4)} for k, v in acc.items()}
+        print(f"  {lab:<18} " + "  ".join(f"{k} {v['mean']:.4f}" for k, v in sorted(gstat[lab].items())), flush=True)
+    rep["dev_groups_hybrid"] = gstat
     pull = os.path.join(R, "d3", "pull_r21.json")
     if os.path.exists(pull):
         rep["pull"] = json.load(open(pull))

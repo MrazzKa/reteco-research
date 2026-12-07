@@ -50,7 +50,8 @@ DEPTHS = (10, 20, 50, 100)
 WEIGHTS = [round(0.1 * i, 1) for i in range(1, 10)]
 
 
-HIST_QCONDS = {"2a_hist3q": False, "2a_hist3qa": True}  # query = current question first + earlier turns
+HIST_QCONDS = {"2a_hist3q": False, "2a_hist3qa": True,  # query = current question first + earlier turns
+               "2a_hist3qa_q2": True}  # rule 21 (2026-12-07, analysis): the Hb body with the current question twice
 # rule 19: query conditions with the current turn's `subquestion_reasoning` (s): base text + "\nReasoning: " + s,
 # the base cut to the token limit (never s). "sr_only" = s alone. Value: base query condition (None = no base).
 SR_QCONDS = {"2a_hist3qa+sr": "2a_hist3qa", "2a_current+sr": "2a_current", "sr_only": None}
@@ -236,6 +237,10 @@ def main():
                     bench = [bench] if isinstance(bench, dict) else bench
                     qtext = {f"{c['id']}_turn_{t['turn_id']}": history_body(t, HIST_QCONDS[base_qc])
                              for c in bench for t in c["turns"]}
+                    if base_qc == "2a_hist3qa_q2":
+                        from llm_expand import clean as lclean
+                        qtext = {f"{c['id']}_turn_{t['turn_id']}": f"Current question: {lclean(t['query'])}\n"
+                                 + qtext[f"{c['id']}_turn_{t['turn_id']}"] for c in bench for t in c["turns"]}
                 qids = sorted(q for q in gold if q in qtext)
                 if split == "train" and len(qids) > a.train_per_domain:
                     qids = sorted(random.Random(20260921).sample(qids, a.train_per_domain))
