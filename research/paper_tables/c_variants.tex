@@ -10,11 +10,13 @@ BM25 (q) & 0.113 & 0.118 & 0.176 & 0.404 \\
 Hybrid (q) & 0.283 & 0.287 & 0.254 & 0.435 \\
 \midrule
 + RE, q (no LLM) & 0.348 & 0.366 & 0.359 & 0.538 \\
++ RE, r (no q) & -- & -- & -- & -- \\
++ RE, h (no q) & -- & -- & -- & -- \\
 + RE, q+r & 0.360 & 0.402 & 0.378 & 0.535 \\
 + RE, q+h & 0.358 & 0.407 & 0.376 & 0.536 \\
 + RE, q+r+h (submitted) & 0.367 & 0.405 & 0.378 & 0.548 \\
 \bottomrule
 \end{tabular}
-\caption{Query variants through the final system (hybrid + ReasonEmbed, pool 50), dev nDCG@10. q: the question (2a hist.: the history text) with no LLM; r: LLM reasoning; h: HyDE passage. Fusion and ReasonEmbed weight chosen on train for each variant.}
+\caption{Query variants through the final system (hybrid + ReasonEmbed, pool 50), dev nDCG@10. q: the question (2a hist.: the history text) with no LLM; r: LLM reasoning; h: HyDE passage; r / h alone: the first stage sees no question. Only the first-stage text varies: the ReasonEmbed query is the question (2a hist.: the history) in every row. Fusion and ReasonEmbed weight chosen on train for each variant.}
 \label{tab:variants}
 \end{table}

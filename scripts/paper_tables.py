@@ -123,11 +123,10 @@ def macro(pt):
 
 # ---------------------------------------------------------------- table 1: submission runs
 def t1_submission(a, R, out):
-    fin = jload(os.path.join(R, "final_1116.json"))
-    src = "final_1116.json"
+    fin, src = jload(os.path.join(R, "final_1207.json")), "final_1207.json"  # 2026-12-07: M0 is the answer-free run
     if not fin:
-        print("WARNING: final_1116.json missing — falling back to final_1110.json (pre-S1)")
-        fin, src = jload(os.path.join(R, "final_1110.json")), "final_1110.json"
+        print("WARNING: final_1207.json missing — falling back to final_1116.json")
+        fin, src = jload(os.path.join(R, "final_1116.json")), "final_1116.json"
     conf = jload(os.path.join(a.root, "configs", "submission.json"))
     mains, fbs, auto = conf["_main_runs"], conf["_fallback_runs"], conf["_auto_2a"]
     unused = {v for k, x in conf.get("_unused_runs", {}).items() if k != "why" for v in x}
@@ -189,7 +188,7 @@ def t1_submission(a, R, out):
             rows.append([sub, tt(r["run_id"]), role(v), f(r["train"]), fv_ci(r["dev"], r["dev_ci95"])])
         rows.append("MID")
     rows = rows[:-1]
-    table(out, "t1_submission.tex", "Submitted runs and baselines. Train: rule-8 subsample ($\\le$30 topics per domain) "
+    table(out, "t1_submission.tex", "Submitted runs of CLU Lab and baselines. Train: rule-8 subsample ($\\le$30 topics per domain) "
           "on which every choice was made; dev: all topics, 95\\% bootstrap interval of the domain macro. "
           "nDCG@10 (official scorer), macro over domains. Official BM25 train numbers are on the full train split and "
           "are not shown.", "tab:app-submission", "llllc", ["Task", "Run", "Role", "Train", "Dev [95\\% CI]"], rows,
@@ -565,7 +564,8 @@ def t8_sr(R, out):
 
 # ---------------------------------------------------------------- N1: query variants through the final system
 CONDS = (("1a", "1a"), ("1b", "1b"), ("2a_current", "2a cur."), ("2a_history", "2a hist."))
-VARS = (("q", "q (no LLM)"), ("q+r", "q+r"), ("q+h", "q+h"), ("q+r+h", "q+r+h (submitted)"))
+VARS = (("q", "q (no LLM)"), ("r", "r (no q)"), ("h", "h (no q)"), ("q+r", "q+r"), ("q+h", "q+h"),
+        ("q+r+h", "q+r+h (submitted)"))  # r, h: D1 (2026-12-07)
 
 
 def t9_variants(R, out):
@@ -586,7 +586,9 @@ def t9_variants(R, out):
             put(kk + ".dev.ci_hi", x["dev_ci"][1])
             put_ci(kk + ".dev_minus_qrh", x["delta_vs_qrh"]["dev"])
         for v, _ in VARS:
-            x = V[c][v]
+            x = V[c].get(v)
+            if x is None:
+                continue
             kk = f"n1.{c}.{v}"
             put(kk + ".train", x["train"])
             put(kk + ".dev", x["dev"])
@@ -598,10 +600,12 @@ def t9_variants(R, out):
                 put_ci(kk + ".train_minus_qrh", x["delta_vs_qrh"]["train"])
     rows = [["BM25 (q)"] + [f(V[c]["_bm25_q"]["dev"]) for c, _ in CONDS],
             ["Hybrid (q)"] + [f(V[c]["_hybrid_q"]["dev"]) for c, _ in CONDS], "MID"]
-    rows += [["+ RE, " + esc(lab)] + [f(V[c][v]["dev"]) for c, _ in CONDS] for v, lab in VARS]
+    rows += [["+ RE, " + esc(lab)] + [f(V[c][v]["dev"]) if v in V[c] else "--" for c, _ in CONDS] for v, lab in VARS]
     table(out, "c_variants.tex", "Query variants through the final system (hybrid + ReasonEmbed, pool 50), dev "
-          "nDCG@10. q: the question (2a hist.: the history text) with no LLM; r: LLM reasoning; h: HyDE passage. "
-          "Fusion and ReasonEmbed weight chosen on train for each variant.", "tab:variants", "lcccc",
+          "nDCG@10. q: the question (2a hist.: the history text) with no LLM; r: LLM reasoning; h: HyDE passage; "
+          "r / h alone: the first stage sees no question. Only the first-stage text varies: the ReasonEmbed query is the "
+          "question (2a hist.: the history) in every row. Fusion and ReasonEmbed weight chosen on train for each "
+          "variant.", "tab:variants", "lcccc",
           ["Query", "1a", "1b", "2a cur.", "2a hist."], rows)
     rows = []
     for c, lab in CONDS:
@@ -610,7 +614,9 @@ def t9_variants(R, out):
             x = V[c][k]
             rows.append([nm, f(x["train"]), fv_ci(x["dev"], x["dev_ci"]), fci(x["delta_vs_qrh"]["dev"]), "--"])
         for v, nm in VARS:
-            x = V[c][v]
+            x = V[c].get(v)
+            if x is None:
+                continue
             rows.append(["+ ReasonEmbed, " + esc(nm), f(x["train"]), fv_ci(x["dev"], x["dev_ci"]),
                          fci(x["delta_vs_qrh"]["dev"]) if "delta_vs_qrh" in x else "--",
                          esc(x["reasonembed_way"].replace("=", " "))])
@@ -635,11 +641,12 @@ def t9_variants(R, out):
                 put(f"cost.{c}.{pk}.minutes_at_7", x["minutes_at_7_per_s"])
         put(f"cost.{c}.topics_dev", co["topics_dev"])
     rows.append("MID")
+    pools = [p for p in (50, 100, 200, 500, 1000) if f"pool{p}" in n1["cost"]["1a"]]
     rows.append([r"\multicolumn{8}{l}{\textit{ReasonEmbed documents per dev topic (distinct per domain) at pool "
-                 r"50 / 100 / 200 / 1000}}"])
+                 + " / ".join(map(str, pools)) + "}}"])
     for c, lab in CONDS:
         co = n1["cost"][c]
-        rows.append([esc(lab), "docs/topic"] + ["", ""] + [f"{co[f'pool{p}']['docs_per_topic']:.0f}" for p in (50, 100, 200, 1000)])
+        rows.append([esc(lab), "docs/topic"] + [""] * (6 - len(pools)) + [f"{co[f'pool{p}']['docs_per_topic']:.0f}" for p in pools])
     table(out, "t9_recall.tex", "Recall@k of the submitted q+r+h hybrid (fused pool, then dense, then BM25; train: full "
           "split) and the ReasonEmbed cost of deeper pools (dev, distinct documents per domain divided by topics; at "
           "7--10 documents/s on the 8\\,GB GPU).", "tab:app-recall", "llcccccc",
@@ -747,8 +754,9 @@ def c_main(a, out):
         for lab, v in runs:
             rows.append(["", lab, f(nv(f"sub.{v}.train")), fv_ci(nv(f"sub.{v}.dev"), nci(f"sub.{v}.dev"))])
         rows.append("MID")
-    table(out, "c_main.tex", "Main and backup runs, nDCG@10. Train: rule-8 subsample; dev: all topics, 95\\% "
-          "bootstrap interval. 2a main: history + ReasonEmbed + reranker.", "tab:main", "llcc",
+    table(out, "c_main.tex", "Main and backup runs of CLU Lab, nDCG@10. Train: rule-8 subsample; dev: all topics, 95\\% "
+          "bootstrap interval. 2a main: history + ReasonEmbed + reranker; no answers: the same pipeline (without the "
+          "reranker) with every earlier answer removed from the history (M0).", "tab:main", "llcc",
           ["", "Run", "Train", "Dev [95\\% CI]"], rows[:-1])
 
 
@@ -781,6 +789,134 @@ def c_sr(out):
           ["System", "Train", "Dev", "Dev new"], rows)
 
 
+# ---------------------------------------------------------------- 2026-12-07: D2, D3, D4
+def c_ablation_noans(R, out):
+    """D2: stage ablation of 2a history without answers (input M0), next to the AE column with answers."""
+    d2 = jload(os.path.join(R, "d2", "ablation_noans.json"))
+    ab = jload(os.path.join(R, "ablation_1110.json"))
+    if not d2 or not ab:
+        return placeholder(out, "c_ablation_noans.tex", "runs_v13/d2/ablation_noans.json missing (D2)")
+    keys = ("bm25", "dense", "llm", "reasonembed", "reranker")
+    labs = ("BM25", "+ dense (hybrid)", "+ LLM (q+r+h)", "+ ReasonEmbed", "+ reranker")
+    with_ans = ab["2a_history"]["rows"]
+    rows = []
+    for k, lab, (sl, st), wa in zip(keys, labs, d2["stages"].items(), with_ans):
+        put(f"ablation_noans.{k}.train", st["train"]["macro"])
+        put(f"ablation_noans.{k}.dev", st["dev"]["macro"])
+        put(f"ablation_noans.{k}.dev.ci_lo", st["dev"]["ci95"][0])
+        put(f"ablation_noans.{k}.dev.ci_hi", st["dev"]["ci95"][1])
+        if "delta_prev" in st["dev"]:
+            put_ci(f"ablation_noans.{k}.dev_delta_prev", st["dev"]["delta_prev"])
+            put_ci(f"ablation_noans.{k}.train_delta_prev", st["train"]["delta_prev"])
+        dprev = st["dev"].get("delta_prev")
+        rows.append([lab, f(st["train"]["macro"]), f(st["dev"]["macro"]), fci(dprev) if dprev else "--",
+                     f(wa["dev"]), f(wa["dev"] - with_ans[keys.index(k) - 1]["dev"], sign=True) if k != "bm25" else "--"])
+    rr = d2["reranker"]
+    put("ablation_noans.reranker.best_on_train", rr["best_on_train"])
+    table(out, "c_ablation_noans.tex", "2a history by stage without earlier answers (input M0) and with them, nDCG@10. "
+          "Train: rule-8 subsample; dev: all topics; $\\Delta$: paired difference to the previous stage [95\\% CI]. "
+          f"Reranker weight chosen on train ({esc(rr['best_on_train'])}).", "tab:ablation-noans", "lccccc",
+          ["Stage", "Train", "Dev", "$\\Delta$ dev [95\\% CI]", "Dev, answers", "$\\Delta$"], rows)
+
+
+def c_pull(R, out):
+    """D3a / rule 21: how often an earlier turn's gold (not gold now) is in the top 10."""
+    p = jload(os.path.join(R, "d3", "pull.json"))
+    r21 = jload(os.path.join(R, "r21", "report.json"))
+    if not p:
+        return placeholder(out, "c_pull.tex", "runs_v13/d3/pull.json missing (D3a)")
+    pr = dict(p["runs"])
+    if r21 and r21.get("pull"):
+        for k, v in r21["pull"]["runs"].items():
+            pr.setdefault(k, v)
+    order_ = [("B current turn", "Current turn only"), ("M0 hybrid stage", "No answers, hybrid"),
+              ("M0 no answers", "No answers (M0)"), ("Hb hybrid stage", "History, hybrid"),
+              ("2a_history (Hb+RE)", "History + ReasonEmbed"), ("main 2a_history_rr", "+ reranker (main)")]
+    order_ += [(k, "Rule 21: " + k.split(":", 1)[-1].strip()) for k in pr if k.startswith("rule 21")]
+    rows = []
+    for k, lab in order_:
+        if k not in pr:
+            continue
+        x = pr[k]
+        kk = "pull." + k.split()[0].replace("(", "").replace(":", "")
+        put(kk + ".pull3", x["pull3"]["share"])
+        put(kk + ".pull10", x["pull10"]["share"])
+        put(kk + ".pull10_new_gold", x["by_gold"]["new"]["pull10"]["share"])
+        put(kk + ".ndcg_with_pull10", x["ndcg_with_pull10"]["ndcg10"])
+        put(kk + ".ndcg_without_pull10", x["ndcg_without_pull10"]["ndcg10"])
+        rows.append([esc(lab), f(x["pull3"]["share"]), f(x["pull10"]["share"]), f(x["by_gold"]["new"]["pull10"]["share"]),
+                     f(x["ndcg_with_pull10"]["ndcg10"]), f(x["ndcg_without_pull10"]["ndcg10"])])
+    n = next(iter(pr.values()))
+    table(out, "c_pull.tex", "``The history pulls back'': share of dev turns ($\\ge$2; "
+          f"{n['turns_ge2']}) whose top 3 / top 10 holds a document that was gold for an earlier turn but is not gold now; "
+          "new: turns whose gold shares nothing with earlier turns; nDCG@10 of turns with / without such a document in "
+          "the top 10. Earlier gold is used only for this analysis.", "tab:pull", "lccccc",
+          ["System", "@3", "@10", "@10 new", "nDCG pull", "no pull"], rows)
+
+
+def t12_pool_cost(R, out):
+    """D4: ReasonEmbed cost by pool depth (cold cache) and hybrid recall at that depth."""
+    d4 = jload(os.path.join(R, "d4", "cost.json"))
+    if not d4:
+        return placeholder(out, "t12_pool_cost.tex", "runs_v13/d4/cost.json missing (D4)")
+    labs = {"1a": "1a", "1b": "1b", "2a_current": "2a cur.", "2a_history": "2a hist."}
+    rows = []
+    for c, x in d4["conditions"].items():
+        for p in d4["pools"]:
+            y = x[f"pool{p}"]
+            put(f"cost.pool.{c}.{p}.docs_dev", y["dev_distinct_docs"])
+            put(f"cost.pool.{c}.{p}.hours_at_7", y["dev_hours_at_7"])
+            put(f"cost.pool.{c}.{p}.recall_dev", y["dev_recall"])
+        rows.append([labs[c], "docs (dev)"] + [f"{x[f'pool{p}']['dev_distinct_docs']:,}" for p in d4["pools"]])
+        rows.append(["", "hours at 7--10/s"] + [f"{x[f'pool{p}']['dev_hours_at_10']:.1f}--{x[f'pool{p}']['dev_hours_at_7']:.1f}"
+                                              for p in d4["pools"]])
+        rows.append(["", "hybrid recall"] + [f(x[f"pool{p}"]["dev_recall"]) for p in d4["pools"]])
+        rows.append("MID")
+    s3 = d4["submitted_three_dev"]
+    for p in d4["pools"]:
+        put(f"cost.pool.submitted3.{p}.docs_dev", s3[str(p)]["docs"] if str(p) in s3 else s3[p]["docs"])
+        put(f"cost.pool.submitted3.{p}.hours_at_7", (s3.get(str(p)) or s3[p])["hours_at_7"])
+    rows.append(["1a+1b+2a hist.", "hours at 7--10/s"] + [f"{(s3.get(str(p)) or s3[p])['hours_at_10']:.1f}--"
+                                                        f"{(s3.get(str(p)) or s3[p])['hours_at_7']:.1f}" for p in d4["pools"]])
+    table(out, "t12_pool_cost.tex", "Why ReasonEmbed re-scores only the top 50: documents to encode with an empty cache "
+          "(distinct per domain over all dev topics, as on a test day), the time at the measured 7--10 documents/s "
+          "(NF4, one 8\\,GB GPU) and the recall of the hybrid at that depth (dev).", "tab:app-poolcost",
+          "ll" + "c" * len(d4["pools"]), ["Task", ""] + [f"Pool {p}" for p in d4["pools"]], rows, star=True)
+
+
+def t13_rule21(R, out):
+    """Rule 21: the (w_q, k) grid at the hybrid stage and the final comparison."""
+    r = jload(os.path.join(R, "r21", "report.json"))
+    if not r:
+        return placeholder(out, "t13_rule21.tex", "runs_v13/r21/report.json missing (rule 21)")
+    b = r["base_hybrid"]
+    put("r21.base_hybrid.train", b["train"])
+    put("r21.base_hybrid.dev", b["dev"])
+    rows = [["Hb (one vector for q)", "--", "--", f(b["train"]), f(b["dev"]), "--"]]
+    for cond, x in sorted(r["grid"].items(), key=lambda kv: (kv[1]["k"], kv[1]["w_q"])):
+        kk = f"r21.k{x['k']}w{x['w_q']}"
+        put(kk + ".train", x["train"])
+        put(kk + ".dev", x["dev"])
+        put_ci(kk + ".train_minus_base", x["delta_train_vs_base_hybrid"])
+        rows.append(["separate vectors" + (" (chosen)" if cond == r["best_point"] else ""), str(x["k"]), str(x["w_q"]),
+                     f(x["train"]), f(x["dev"]), fci(x["delta_train_vs_base_hybrid"])])
+    note = None
+    fin = r.get("final")
+    if fin:
+        for sp in ("train", "dev"):
+            put(f"r21.final.{sp}.best", fin[sp]["best"])
+            put(f"r21.final.{sp}.base", fin[sp]["base"])
+            put_ci(f"r21.final.{sp}.best_minus_base", fin[sp]["delta"])
+        put("r21.adopted", fin["adopted"])
+        note = (f"With ReasonEmbed ({esc(fin['reasonembed_way'])}): train {f(fin['train']['best'])} vs "
+                f"{f(fin['train']['base'])}, $\\Delta$ {fci(fin['train']['delta'])}; dev {f(fin['dev']['best'])} vs "
+                f"{f(fin['dev']['base'])}, $\\Delta$ {fci(fin['dev']['delta'])}; adopted: {'yes' if fin['adopted'] else 'no'}.")
+    table(out, "t13_rule21.tex", "More weight to the current question at the hybrid stage (rule 21), 2a history, hybrid "
+          "nDCG@10 (train: full split; fusion re-tuned per point). k: copies of the current question in the BM25 text; "
+          "$w_q$: weight of the current question's vector next to the history, r and h vectors.", "tab:app-rule21",
+          "lccccc", ["Hybrid", "k", "$w_q$", "Train", "Dev", "$\\Delta$ train [95\\% CI]"], rows, note=note, star=True)
+
+
 
 def main():
     global D
@@ -810,11 +946,16 @@ def main():
     t9_variants(R, out)
     t10_guidance(R, out)
     t11_draws(R, out)
+    c_ablation_noans(R, out)
+    c_pull(R, out)
+    t12_pool_cost(R, out)
+    t13_rule21(R, out)
     N["_about"] = ("Generated by scripts/paper_tables.py from the run files and reports under research/runs_v13; "
                    f"table 1 source: {src1}. Keys: sub.* submitted runs, bm25_* baselines, abl.* ablation, ans.* "
                    "reference answers, neg.* negative results (difference, .ci_lo/.ci_hi), compute.*, domain.*, "
                    "noise.*, sr.*, n1.* / recall.* / cost.* (query variants, recall@k, ReasonEmbed cost; N1), guid.* (rule 20), "
-                   "draws.* (several LLM draws; N4). Values rounded to 4 decimals.")
+                   "draws.* (several LLM draws; N4), ablation_noans.* (D2), pull.* (D3a), r21.* (rule 21), cost.pool.* (D4). "
+                   "Values rounded to 4 decimals.")
     if comp:
         N["_compute_arithmetic"] = {k: (round(v, 2) if isinstance(v, float) else
                                         ({kk: round(vv, 1) for kk, vv in v.items()} if isinstance(v, dict) else v))

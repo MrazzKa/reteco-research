@@ -2563,3 +2563,46 @@ submission table (2026-12-07, `final_1110.py` over `d0/dev_1207` = the 16.11 / 2
   unchanged numbers; the answer-free row is now `UA_2a_history_noans` 0.4908 [0.4662, 0.5153] (train sub 0.5220).
 README: state of 2026-12-07; "How to make a submission" and "Test day" follow the config.
 time: estimate ≤ 15 min / actual ~10 min (+ 9 min GPU in the background).
+
+## 2026-12-07 13:46–13:47 — D3a result: the history pull is frequent and grows with every history-aware stage (analysis)
+command: `python3 pull_back.py --data ../../reteco_data_v11 --kit ../../RETECO/starter_kit --out
+  ../research/runs_v13/d3/pull.json --run <name>=<dev files> ...` (3 s; re-run at the end with the rule-21 run and
+  10,000 bootstrap draws). Dev, 647 turns with turn ≥ 2 (568 recycled gold, 79 new gold).
+pull share (top 3 / top 10; macro over domains @10), nDCG@10 of turns with / without a pull@10:
+  B current turn only        0.116 / 0.215 (0.196)   0.516 (139) / 0.340 (508)
+  M0 hybrid stage            0.145 / 0.269 (0.247)   0.484 / 0.410
+  M0 (no answers)            0.204 / 0.328 (0.308)   0.550 / 0.514
+  Hb hybrid stage            0.230 / 0.365 (0.349)   0.515 / 0.533
+  Hb + ReasonEmbed           0.255 / 0.396 (0.383)   0.574 / 0.626
+  main 2a_history_rr         0.283 / 0.419 (0.415)   0.546 (271) / 0.648 (376)
+  pull@10 on new-gold turns: B 0.443 · M0 0.620 · Hb hybrid 0.722 · Hb+RE 0.772 · main **0.861** (68 / 79); on
+  recycled-gold turns 0.183 / 0.287 / 0.315 / 0.343 / 0.357. New-gold turns, nDCG with / without pull@10: main 0.327 /
+  0.366 (11 turns without), B 0.456 / 0.280.
+  Paired Δ of the pull@10 share vs main: Hb+RE −0.032 [−0.053, −0.011] (the reranker adds pull), Hb hybrid −0.066,
+  M0 −0.106, B −0.219 (all CIs below 0; 2,000 draws in this first run).
+labelled errors: of the 15 labelled 2a errors (RESULTS AO) 10 are turns ≥ 2; 4 have a pull in the top 3 and 5 in the
+  top 10 (biology/6_turn_5, earth_science/106_turn_3 = case 2a.11, hardware/ex_15430_turn_4, law/ex_106319_turn_4,
+  medicalsciences/ex_34029_turn_2). The other 30 labelled errors are Track 1, where a pull cannot exist.
+reading: about one in five later turns would have an earlier turn's gold in the top 10 even with no history (B 0.215:
+  the conversation stays on related documents), but every history-aware stage adds to it: hybrid +0.15, ReasonEmbed
+  +0.03, reranker +0.02 → 0.42. It matters for the 79 new-gold turns: 86% of them carry an earlier turn's gold in the
+  main top 10 (B 44%). On recycled turns the pull goes with the gold being re-found (B: turns with a pull score higher),
+  so the pull is not an error by itself; it is the error on new-gold turns, where the main run (0.376) is below M0
+  (0.403, RESULTS AS). This is what rule 21 tries to reduce at the hybrid stage.
+time: estimate (inside D3 2–2.5 h) / actual ~10 min (script + run).
+
+## 2026-12-07 13:47 — D4 result: ReasonEmbed cost by pool depth (analysis, no choice)
+command: `python3 d4_cost.py --root .. --data ../../reteco_data_v11 --out ../research/runs_v13/d4/cost.json` (6 s).
+distinct documents to encode with an empty cache (dev; hours at 7 docs/s) and dev hybrid recall at the same depth:
+  1a   pool 50 22,720 (0.9 h, R 0.653) · 100 41,599 (1.7 h, 0.724) · 200 63,177 (2.5 h, 0.761) · 500 146,297 (5.8 h,
+       0.847) · 1000 234,804 (9.3 h, 0.900)
+  1b   27,416 (1.1 h, 0.746) · 50,415 (2.0 h) · 71,334 (2.8 h) · 161,854 (6.4 h, 0.904) · 253,907 (10.1 h, 0.944)
+  2a current  24,271 (1.0 h) · 43,220 · 72,619 · 131,876 (5.2 h) · 187,903 (7.5 h, 0.909)
+  2a history  16,721 (0.7 h, 0.855) · 30,624 (1.2 h, 0.929) · 53,754 (2.1 h, 0.960) · 100,735 (4.0 h, 0.977) · 148,007
+       (5.9 h, 0.985)
+  the three submitted sub-tasks together (1a + 1b + 2a history), dev size: pool 50 66,857 docs = 1.9–2.7 h at 10–7
+  docs/s · 200: 188,265 = 5.2–7.5 h · 500: 408,886 = 11.4–16.2 h · 1000: 636,718 = 17.7–25.3 h.
+sentence for the paper: re-scoring the top 1,000 instead of the top 50 would mean encoding ~10× more documents (≈ 18–25
+  h for the three sub-tasks on one 8 GB GPU instead of ≈ 2–3 h); pool 100 already doubles the time and gave nothing
+  measurable on dev (RESULTS AD). The test size is not public; per 1,000 topics the figures are in `d4/cost.json`.
+time: estimate ~20 min / actual ~10 min.
