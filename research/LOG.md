@@ -2606,3 +2606,26 @@ sentence for the paper: re-scoring the top 1,000 instead of the top 50 would mea
   h for the three sub-tasks on one 8 GB GPU instead of ≈ 2–3 h); pool 100 already doubles the time and gave nothing
   measurable on dev (RESULTS AD). The test size is not public; per 1,000 topics the figures are in `d4/cost.json`.
 time: estimate ~20 min / actual ~10 min.
+
+## 2026-12-07 13:54–13:58 — D2 result: stage ablation without answers — ReasonEmbed is still the largest step on dev
+commands: `queue_1207b.sh`: `submit.py --stages --variants 2a_history_noans` on the train-subsample release
+  (`a2/data_ref`, split trainsub) and on dev (research caches; the new `--stages` dump `2a_history_noans__finals.json` =
+  the scored ReasonEmbed pool) → `d2/m0_finals.json` (330 / 858 topics); `llm_rerank.py --model qwen3-reranker-0.6b
+  --bits 16 --cond 2a_history_noans` (new condition: query = Hb body of the answer-free turn, asserted answer-free;
+  23,760 pairs, 6,800 new (train; dev pairs were cached by D0), 31–33 pairs/s, 3.2 min); `d2_ablation.py` →
+  `d2/ablation_noans.json` (stage-1 text = M0 q text on 2,971 / 2,971 turns; M0 per-topic scores from the dump equal
+  the M0 run files).
+stages without answers, train subsample / dev [Δ to the previous stage, 95% CI]; with answers (RESULTS AE) dev Δ:
+  BM25 (answer-free history)    0.2801 / 0.2812                                              (AE: 0.4037)
+  + dense (hybrid H0q)          0.3970 / 0.3545  Δ train +0.117 [+0.088, +0.145] dev +0.073 [+0.055, +0.091]  (AE +0.032)
+  + LLM q+r+h (M0 hybrid)       0.4462 / 0.3927  Δ train +0.049 [+0.022, +0.077] dev +0.038 [+0.022, +0.055]  (AE +0.025)
+  + ReasonEmbed top 50 (= M0)   0.5220 / 0.4908  Δ train +0.076 [+0.050, +0.101] dev **+0.098** [+0.082, +0.114]  (AE +0.087)
+  + reranker (interp@20 w 0.1)  0.5290 / 0.4949  Δ train +0.007 [+0.000, +0.014] dev +0.004 [+0.000, +0.008]  (AE +0.003)
+reranker grid (train / dev): none 0.5220 / 0.4908; only@10 0.4832; interp@20 w 0.1 **0.5290** / 0.4949 (best on train),
+  w 0.2 0.5284 / 0.4965, w 0.4 (the main run's weight) 0.5253 / 0.4939. By the rule-16 criterion the reranker would be
+  adopted for M0 too (+0.0070, lower bound +0.0003) — recorded only: D2 is an analysis, the submitted answer-free run
+  stays `2a_history_noans` without a reranker (adding one is the supervisor's call).
+reading: without answers, as with them, ReasonEmbed gives the largest dev step (+0.098 vs +0.087) and dense the
+  largest train step (+0.117 vs +0.086); the LLM step is larger without answers (+0.038 vs +0.025 dev: with no answers
+  in the history the LLM has more to add), the reranker is small in both (+0.004 / +0.003). Same ranking of the stages.
+time: estimate ~45 min / actual ~25 min (GPU 4 min).
