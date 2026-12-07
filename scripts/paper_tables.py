@@ -438,6 +438,15 @@ def t5_compute(a, R, out):
             f"LLM pre-generation {pre_test / 60:.0f}\\,min), scaled from the cold dress rehearsal on dev "
             f"({tm['wall_s_total'] / 3600:.1f}\\,h with pool 100; reranker {rr['checkpoint'].split('/')[-1]} "
             f"over the top {rr['depth']}).")
+    d4 = jload(os.path.join(R, "d4", "cost.json"))  # D4 (2026-12-07): why the pool is 50
+    if d4:
+        s3 = d4["submitted_three_dev"]
+        hp = lambda p_: f"{s3[str(p_)]['hours_at_10']:.0f}--{s3[str(p_)]['hours_at_7']:.0f}"
+        note += (f" ReasonEmbed re-scores the top 50 because deeper pools are expensive: with an empty cache the three "
+                 f"submitted sub-tasks need {s3['50']['docs']:,} documents at pool 50 "
+                 f"({s3['50']['hours_at_10']:.1f}--{s3['50']['hours_at_7']:.1f}\\,h on dev), {s3['200']['docs']:,} at 200 "
+                 f"({hp(200)}\\,h), {s3['500']['docs']:,} at 500 ({hp(500)}\\,h) and {s3['1000']['docs']:,} at 1000 "
+                 f"({hp(1000)}\\,h); see Table~\\ref{{tab:app-poolcost}}.")
     table(out, "t5_compute.tex", "Models, revisions, precision and measured throughput (one RTX 4060 Laptop GPU, 8\\,GB).",
           "tab:app-compute", "lp{3.2cm}lp{2.6cm}p{4.2cm}", ["Stage", "Model", "Revision", "Precision", "Throughput"], rows,
           note=note, star=True)
@@ -810,7 +819,7 @@ def c_ablation_noans(R, out):
             put_ci(f"ablation_noans.{k}.train_delta_prev", st["train"]["delta_prev"])
         dprev = st["dev"].get("delta_prev")
         rows.append([lab, f(st["train"]["macro"]), f(st["dev"]["macro"]), fci(dprev) if dprev else "--",
-                     f(wa["dev"]), f(wa["dev"] - with_ans[keys.index(k) - 1]["dev"], sign=True) if k != "bm25" else "--"])
+                     f(wa["dev"]), f(wa["dev_minus_prev"]["diff"], sign=True) if wa.get("dev_minus_prev") else "--"])
     rr = d2["reranker"]
     put("ablation_noans.reranker.best_on_train", rr["best_on_train"])
     table(out, "c_ablation_noans.tex", "2a history by stage without earlier answers (input M0) and with them, nDCG@10. "

@@ -2692,3 +2692,16 @@ reading: on Track 1 the question adds little once an LLM text and ReasonEmbed (w
   dev and train — the LLM's summary of the history does not replace it. Both single texts beat q alone on Track 1 and
   2a current (the LLM text is a better first-stage query than the bare question), not on 2a history.
 time: estimate ~45 min / actual ~15 min of work + ~40 min GPU in the background.
+
+## 2026-12-07 14:50–15:00 — D5: paper tables and RESULTS regenerated
+`scripts/paper_tables.py`: table 1 / `c_main` read `final_1207.json` (answer-free row = `2a_history_noans`, M0;
+  `2a_history_q` no longer appears); captions name the team (CLU Lab) in `c_main` and `t1_submission`; `c_variants` /
+  `t9_variants` gain the rows r (no q) and h (no q) and say that only the first-stage text varies; `t9_recall` cost row
+  shows pools 50 / 100 / 200 / 500 / 1000; new tables `c_ablation_noans` (tab:ablation-noans, D2), `c_pull` (tab:pull,
+  D3a + rule 21), `t12_pool_cost` (tab:app-poolcost, D4), `t13_rule21` (tab:app-rule21); `t5_compute` note gains the
+  pool-cost sentence (pool 50 / 200 / 500 / 1000 = 1.9–2.7 / 5–8 / 11–16 / 18–25 h for the three submitted sub-tasks).
+  numbers.json keys `ablation_noans.*`, `pull.*`, `r21.*`, `cost.pool.*` (1,4xx numbers). Folder README lists the new
+  tables. RESULTS: `make_results.py` + new `results_1207.py` (X of 2026-12-07, AV pull, AW rule 21, AX ablation without
+  answers, AY pool cost); AQ (results_1123.py) shows r / h and pool 500. The run tags stay `UA_*` (a tag is not a team
+  name; renaming them would change every file — left for the supervisor).
+time: estimate ~30 min / actual ~25 min.

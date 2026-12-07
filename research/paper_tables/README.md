@@ -14,7 +14,7 @@ are rounded half-up (Decimal): 0.5475 → 0.548 (since 2026-11-23; before, binar
 
 | file | label | content |
 | --- | --- | --- |
-| `c_main.tex` | `tab:main` | task, run, train, dev [CI]: official BM25, main run, backups (1a/1b without ReasonEmbed; 2a without reranker, without answers = `_auto_2a.without_answers`) |
+| `c_main.tex` | `tab:main` | task, run, train, dev [CI]: official BM25, main run, backups (1a/1b without ReasonEmbed; 2a without reranker, without answers = `_auto_2a.without_answers` = `2a_history_noans` (M0) since 2026-12-07) |
 | `c_ablation.tex` | `tab:ablation` | stages × {1a, 1b, 2a cur., 2a hist.}, dev |
 | `c_answers.tex` | `tab:answers` | reference / LLM-written / none (M0) / current turn; train, dev, recycled, new |
 | `c_sr.tex` | `tab:sr` | main / + SR / SR alone / current turn + SR / current turn; train, dev, dev new |
@@ -30,7 +30,7 @@ comment line) are written when an input does not exist yet; the script prints a 
 
 | file | content | RESULTS section | source files (under `research/runs_v13/` unless stated) |
 | --- | --- | --- | --- |
-| `t1_submission.tex` | submitted runs (main / backup), train, dev [CI]; official and own BM25 | X (2026-11-16), 1, AE | `final_1116.json` (fallback `final_1110.json`), `configs/submission.json` (`_main_runs`, `_fallback_runs`, `_auto_2a`, `_unused_runs`), official BM25 = `week1_run.REF` (starter_kit/BASELINE_RESULTS.md, v1.1), own BM25 = first row of each block of `ablation_1110.json` (same topics as the systems) |
+| `t1_submission.tex` | submitted runs of CLU Lab (main / backup), train, dev [CI]; official and own BM25 | X (2026-12-07), 1, AE | `final_1207.json` (fallback `final_1116.json`), `configs/submission.json` (`_main_runs`, `_fallback_runs`, `_auto_2a`, `_unused_runs`), official BM25 = `week1_run.REF` (starter_kit/BASELINE_RESULTS.md, v1.1), own BM25 = first row of each block of `ablation_1110.json` (same topics as the systems) |
 | `t2_ablation.tex` | BM25 → +dense → +LLM → +ReasonEmbed (pool 50) → (+reranker, 2a history) | AE | `ablation_1110.json` (rows "top 100" and "not adopted" dropped) |
 | `t3_answers.tex` | reference vs LLM-written vs no answers (M0) vs answer-free run vs current turn | Z, AA, rule 14b | `a2/report.json` (train subsample + dev, groups), `select/rule14b_train.json` (M0 train), `a2/m0_dev_breakdown.json` (M0 dev groups, to come), paired dev CIs vs M0 computed from `submit/dev/2a_history/`, `a2/sub_gen/dev/2a_history/`, `a2/sub_m0dev/2a_history/` (to come) |
 | `t4_negative.tex` | components not used: cross-encoder, MaxP, temporal, sampled HyDE, second embedder, per-source, reranker on 1a/1b/2a current, pool 100 | Q, P + T (rule 10), R, Y/AJ, AG, AB, AC, AD | `ce_final/t2.json`, `select/rule7_*.json`, `foreign/report.json` (`rule10`), `temporal/t1.json`, `select/rule13_hybrid.json`, `select/rule13_1a_hybrid.json`, `select/rule13_1b_final.json`, `ensemble/rule18_*.json`, `select/rule15.json`, `rerank/rule16_{1a,1b,2a_current}_qwen3-reranker-0.6b.json`, `select/rule17.json` |
@@ -38,9 +38,13 @@ comment line) are written when an input does not exist yet; the script prints a 
 | `t6_domains_t1.tex`, `t6_domains_t2.tex` | dev nDCG@10 per domain of the main runs (1a, 1b; 2a with BRIGHT / StackExchange) | X, A | `submit_check_1116.json` (fallback: recomputed with the official nDCG from `submit/dev_1116/` or `submit/dev/` + qrels) |
 | `t7_noise.tex` | cached vs fresh LLM texts (cold dress rehearsal), paired CI; identical generations | AK, AI | `cold_full/c1_report.json`, `nondet/report.json` |
 | `t8_sr.tex` | `subquestion_reasoning` run (rule 19) | new section (S2) | `sr/report.json` (keys `rows` [{system, train, dev, train_ci?, dev_ci?, key?}], `diff` {train/dev: {delta, ci95}}) |
-| `t9_variants.tex`, `t9_recall.tex` | query variants q / q+r / q+h / q+r+h through hybrid + ReasonEmbed (+ BM25 / hybrid q); recall@k of the q+r+h hybrid and ReasonEmbed cost per pool depth | AQ | `n1/report.json` (`scripts/n1_report.py`) |
+| `t9_variants.tex`, `t9_recall.tex` | query variants q / r / h / q+r / q+h / q+r+h (r, h alone: D1, 2026-12-07) through hybrid + ReasonEmbed (+ BM25 / hybrid q); recall@k of the q+r+h hybrid and ReasonEmbed cost per pool depth | AQ | `n1/report.json` (`scripts/n1_report.py`) |
 | `t10_guidance.tex` | Track-1 query-side guidance, G1 / G2 vs main (rule 20) | AR | `guid/report.json` (`scripts/g_report.py`) |
 | `t11_draws.tex` | spread over 4 LLM draws (research cache + 3 shuffled fresh generations) of the main runs and of the paper's differences | AT | `n4/report.json` (`scripts/n4_report.py`) |
+| `c_ablation_noans.tex` (`tab:ablation-noans`) | 2a history by stage without earlier answers (input M0) next to the stages with answers (D2, 2026-12-07) | AX | `d2/ablation_noans.json` (`scripts/d2_ablation.py`), `ablation_1110.json` |
+| `c_pull.tex` (`tab:pull`) | "the history pulls back": share of later dev turns with an earlier turn's (non-current) gold in the top 3 / 10, by stage (D3a) | AV | `d3/pull.json`, `d3/pull_r21.json` (`scripts/pull_back.py`) |
+| `t12_pool_cost.tex` (`tab:app-poolcost`) | ReasonEmbed documents / hours by pool depth 50–1000 with an empty cache, and the hybrid recall at that depth (D4) | AY | `d4/cost.json` (`scripts/d4_cost.py`) |
+| `t13_rule21.tex` (`tab:app-rule21`) | rule 21: current-question weight w_q and BM25 repeats k at the 2a hybrid stage; final comparison (not adopted) | AW | `r21/report.json` (`scripts/r21_report.py`) |
 
 ## Notes on individual tables
 

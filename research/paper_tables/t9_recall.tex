@@ -15,11 +15,11 @@ Task & Split & R@10 & R@20 & R@50 & R@100 & R@200 & R@1000 \\
 2a hist. & train & 0.662 & 0.761 & 0.870 & 0.919 & 0.949 & 0.976 \\
 2a hist. & dev & 0.617 & 0.739 & 0.855 & 0.929 & 0.960 & 0.985 \\
 \midrule
-\multicolumn{8}{l}{\textit{ReasonEmbed documents per dev topic (distinct per domain) at pool 50 / 100 / 200 / 1000}} \\
-1a & docs/topic &  &  & 44 & 80 & 122 & 452 \\
-1b & docs/topic &  &  & 23 & 42 & 59 & 209 \\
-2a cur. & docs/topic &  &  & 28 & 50 & 85 & 219 \\
-2a hist. & docs/topic &  &  & 20 & 36 & 63 & 172 \\
+\multicolumn{8}{l}{\textit{ReasonEmbed documents per dev topic (distinct per domain) at pool 50 / 100 / 200 / 500 / 1000}} \\
+1a & docs/topic &  & 44 & 80 & 122 & 282 & 452 \\
+1b & docs/topic &  & 23 & 42 & 59 & 133 & 209 \\
+2a cur. & docs/topic &  & 28 & 50 & 85 & 154 & 219 \\
+2a hist. & docs/topic &  & 20 & 36 & 63 & 117 & 172 \\
 \bottomrule
 \end{tabular}
 \caption{Recall@k of the submitted q+r+h hybrid (fused pool, then dense, then BM25; train: full split) and the ReasonEmbed cost of deeper pools (dev, distinct documents per domain divided by topics; at 7--10 documents/s on the 8\,GB GPU).}
