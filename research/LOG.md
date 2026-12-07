@@ -2706,7 +2706,7 @@ time: estimate ~45 min / actual ~15 min of work + ~40 min GPU in the background.
   name; renaming them would change every file — left for the supervisor).
 time: estimate ~30 min / actual ~10 min (generators were written while the GPU ran, 13:50–14:10).
 
-## 2026-12-07 14:52 — D6: end of the session
+## 2026-12-07 14:52–14:53 — D6: end of the session
 state: main runs unchanged (1a `UA_1a_main` 0.3667, 1b `UA_1b_main` 0.4053, 2a `UA_2a_auto` → `2a_history_rr`
   0.5507). Config: answer-free run = `2a_history_noans` (M0, 0.4908; fallback and `2a_auto` without-answers branch);
   `2a_history_q` unused. Rule 21 not adopted. No experiment is running; the GPU is free. No new LLM generation in this
@@ -2717,5 +2717,5 @@ not done / open: nothing of D0–D6 skipped. Open for the supervisor: (1) the re
 outside the repo: report `~/semeval-reteco/notes/RETECO_report_2026-12-07.{md,txt}` (Russian; .txt UTF-8 BOM / CRLF,
   copy on the desktop) and the handoff zip on the desktop (git bundle, notes, new caches: reranker scores, the
   ReasonEmbed vector files changed today; session transcript).
-time: session 13:38–~15:00 (estimate 5–6 h); GPU ≈ 1 h (D0 9 min, rule-21 search 2.5 min, D1 ReasonEmbed ~40 min,
+time: session 13:38–14:53 (estimate 5–6 h); GPU ≈ 1 h (D0 9 min, rule-21 search 2.5 min, D1 ReasonEmbed ~40 min,
   D2 reranker 3 min, rule 21 ReasonEmbed 4 min).
