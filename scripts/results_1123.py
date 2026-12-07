@@ -8,7 +8,7 @@ import os
 from results_week4 import f4, jload
 
 CONDS = (("1a", "1a"), ("1b", "1b"), ("2a_current", "2a current (B)"), ("2a_history", "2a history (Hb, no reranker)"))
-VARS = ("q", "q+r", "q+h", "q+r+h")
+VARS = ("q", "r", "h", "q+r", "q+h", "q+r+h")  # r, h added on 2026-12-07 (D1)
 
 
 def _ci(x):
@@ -35,7 +35,9 @@ def week9(root):
               "rule-8 train subsample (every variant met the rule-8 margin unless marked). q = the question with no "
               "LLM (2a history: the released history text = H0); r = LLM reasoning; h = HyDE passage. Train = rule-8 "
               "subsample; dev = all topics, 95% bootstrap interval of the macro; Δ = paired difference to q+r+h "
-              "(topics resampled within domain, 10,000, seed 20260921).", "",
+              "(topics resampled within domain, 10,000, seed 20260921). Rows r and h (D1, 2026-12-07): the first-stage "
+              "text is the LLM text alone, without the question; the ReasonEmbed query is the main system's (question / "
+              "history body) in every row — only the first-stage text varies.", "",
               "| task | system | ReasonEmbed | train | dev [95% CI] | Δ dev vs q+r+h [95% CI] | Δ train vs q+r+h |",
               "| --- | --- | --- | ---: | --- | --- | --- |"]
         for c, lab in CONDS:
@@ -44,7 +46,9 @@ def week9(root):
                 L.append(f"| {lab} | {nm} | – | {f4(x['train'])} | {f4(x['dev'])} {_ci(x['dev_ci'])} | "
                          f"{_b(x['delta_vs_qrh']['dev'])} | – |")
             for v in VARS:
-                x = V[c][v]
+                x = V[c].get(v)
+                if x is None:
+                    continue
                 way = x["reasonembed_way"] + ("" if x["rule8_margin_met"] else " (margin not met)")
                 d = x.get("delta_vs_qrh", {})
                 L.append(f"| {lab} | + ReasonEmbed, {'**' + v + '**' if v == 'q+r+h' else v} | {way} | {f4(x['train'])} | "
@@ -65,12 +69,12 @@ def week9(root):
         L += ["", "ReasonEmbed cost of a deeper pool (dev; distinct documents per domain, i.e. with a cold cache as on a "
               "test day, divided by the topics; time at 7 and 10 documents/s, RESULTS AF; pool 100 gave nothing "
               "measurable on dev, RESULTS AD):", "",
-              "| task | dev topics | corpus docs | pool 50 | pool 100 | pool 200 | pool 1000 |", "| --- | ---: | ---: | --- | --- | --- | --- |"]
+              "| task | dev topics | corpus docs | pool 50 | pool 100 | pool 200 | pool 500 | pool 1000 |", "| --- | ---: | ---: | --- | --- | --- | --- | --- |"]
         for c, lab in CONDS:
             co = n1["cost"][c]
             cells = [f"{co[f'pool{p}']['docs_per_topic']:.0f}/topic, {co[f'pool{p}']['distinct_docs']:,} docs, "
                      f"{co[f'pool{p}']['minutes_at_10_per_s']:.0f}–{co[f'pool{p}']['minutes_at_7_per_s']:.0f} min"
-                     for p in (50, 100, 200, 1000)]
+                     for p in (50, 100, 200, 500, 1000) if f"pool{p}" in co]
             L.append(f"| {lab} | {co['topics_dev']} | {co['corpus_docs']:,} | " + " | ".join(cells) + " |")
         L.append("")
     rec = jload(os.path.join(R, "guidance", "recon.json"))

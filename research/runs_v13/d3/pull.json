@@ -1,0 +1,646 @@
+{
+ "definition": "Track 2, turns with turn >= 2. A \"pull at k\": the top k of the run holds a document that is gold for an EARLIER turn\nof the same conversation but not gold for the current turn (\"earlier-turn gold\"). Earlier turns' gold is read here\nonly, for the analysis; no system reads it. Recycled gold = the current gold shares a document with an earlier turn's\ngold; new gold = it does not.",
+ "runs": {
+  "main 2a_history_rr": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.2828
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.4189
+   },
+   "pull3_macro": 0.273,
+   "pull10_macro": 0.4148,
+   "mean_pulled_docs_top10": 0.694,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.6052
+   },
+   "ndcg_with_pull3": {
+    "n": 183,
+    "ndcg10": 0.5318
+   },
+   "ndcg_without_pull3": {
+    "n": 464,
+    "ndcg10": 0.6342
+   },
+   "ndcg_with_pull10": {
+    "n": 271,
+    "ndcg10": 0.5458
+   },
+   "ndcg_without_pull10": {
+    "n": 376,
+    "ndcg10": 0.6481
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.2342
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.3574
+     },
+     "ndcg_with_pull10": {
+      "n": 203,
+      "ndcg10": 0.619
+     },
+     "ndcg_without_pull10": {
+      "n": 365,
+      "ndcg10": 0.6566
+     },
+     "ndcg_with_pull3": {
+      "n": 133,
+      "ndcg10": 0.6103
+     },
+     "ndcg_without_pull3": {
+      "n": 435,
+      "ndcg10": 0.6532
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.6329
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.8608
+     },
+     "ndcg_with_pull10": {
+      "n": 68,
+      "ndcg10": 0.3271
+     },
+     "ndcg_without_pull10": {
+      "n": 11,
+      "ndcg10": 0.3662
+     },
+     "ndcg_with_pull3": {
+      "n": 50,
+      "ndcg10": 0.323
+     },
+     "ndcg_without_pull3": {
+      "n": 29,
+      "ndcg10": 0.3491
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 4,
+    "pull10": 5,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "earth_science/106_turn_3",
+     "hardware/ex_15430_turn_4",
+     "law/ex_106319_turn_4",
+     "medicalsciences/ex_34029_turn_2"
+    ]
+   }
+  },
+  "2a_history (Hb+RE)": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.255
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.3957
+   },
+   "pull3_macro": 0.2336,
+   "pull10_macro": 0.3834,
+   "mean_pulled_docs_top10": 0.662,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.6052
+   },
+   "ndcg_with_pull3": {
+    "n": 165,
+    "ndcg10": 0.5477
+   },
+   "ndcg_without_pull3": {
+    "n": 482,
+    "ndcg10": 0.6249
+   },
+   "ndcg_with_pull10": {
+    "n": 256,
+    "ndcg10": 0.5736
+   },
+   "ndcg_without_pull10": {
+    "n": 391,
+    "ndcg10": 0.6258
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.2077
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.3433
+     },
+     "ndcg_with_pull10": {
+      "n": 195,
+      "ndcg10": 0.6306
+     },
+     "ndcg_without_pull10": {
+      "n": 373,
+      "ndcg10": 0.6405
+     },
+     "ndcg_with_pull3": {
+      "n": 118,
+      "ndcg10": 0.6103
+     },
+     "ndcg_without_pull3": {
+      "n": 450,
+      "ndcg10": 0.6441
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.5949
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.7722
+     },
+     "ndcg_with_pull10": {
+      "n": 61,
+      "ndcg10": 0.3915
+     },
+     "ndcg_without_pull10": {
+      "n": 18,
+      "ndcg10": 0.3231
+     },
+     "ndcg_with_pull3": {
+      "n": 47,
+      "ndcg10": 0.3905
+     },
+     "ndcg_without_pull3": {
+      "n": 32,
+      "ndcg10": 0.3545
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 3,
+    "pull10": 4,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "earth_science/106_turn_3",
+     "hardware/ex_15430_turn_4",
+     "law/ex_106319_turn_4"
+    ]
+   }
+  },
+  "Hb hybrid stage": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.2303
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.3648
+   },
+   "pull3_macro": 0.203,
+   "pull10_macro": 0.3494,
+   "mean_pulled_docs_top10": 0.586,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.5262
+   },
+   "ndcg_with_pull3": {
+    "n": 149,
+    "ndcg10": 0.4982
+   },
+   "ndcg_without_pull3": {
+    "n": 498,
+    "ndcg10": 0.5346
+   },
+   "ndcg_with_pull10": {
+    "n": 236,
+    "ndcg10": 0.5148
+   },
+   "ndcg_without_pull10": {
+    "n": 411,
+    "ndcg10": 0.5328
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.1954
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.3151
+     },
+     "ndcg_with_pull10": {
+      "n": 179,
+      "ndcg10": 0.5727
+     },
+     "ndcg_without_pull10": {
+      "n": 389,
+      "ndcg10": 0.5478
+     },
+     "ndcg_with_pull3": {
+      "n": 111,
+      "ndcg10": 0.5633
+     },
+     "ndcg_without_pull3": {
+      "n": 457,
+      "ndcg10": 0.5538
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.481
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.7215
+     },
+     "ndcg_with_pull10": {
+      "n": 57,
+      "ndcg10": 0.333
+     },
+     "ndcg_without_pull10": {
+      "n": 22,
+      "ndcg10": 0.2677
+     },
+     "ndcg_with_pull3": {
+      "n": 38,
+      "ndcg10": 0.308
+     },
+     "ndcg_without_pull3": {
+      "n": 41,
+      "ndcg10": 0.3212
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 3,
+    "pull10": 4,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "earth_science/106_turn_3",
+     "hardware/ex_15430_turn_4",
+     "law/ex_106319_turn_4"
+    ]
+   }
+  },
+  "B current turn": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.1159
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.2148
+   },
+   "pull3_macro": 0.0979,
+   "pull10_macro": 0.1961,
+   "mean_pulled_docs_top10": 0.311,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.3777
+   },
+   "ndcg_with_pull3": {
+    "n": 75,
+    "ndcg10": 0.4964
+   },
+   "ndcg_without_pull3": {
+    "n": 572,
+    "ndcg10": 0.3622
+   },
+   "ndcg_with_pull10": {
+    "n": 139,
+    "ndcg10": 0.5164
+   },
+   "ndcg_without_pull10": {
+    "n": 508,
+    "ndcg10": 0.3398
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.0898
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.1831
+     },
+     "ndcg_with_pull10": {
+      "n": 104,
+      "ndcg10": 0.5367
+     },
+     "ndcg_without_pull10": {
+      "n": 464,
+      "ndcg10": 0.3455
+     },
+     "ndcg_with_pull3": {
+      "n": 51,
+      "ndcg10": 0.5105
+     },
+     "ndcg_without_pull3": {
+      "n": 517,
+      "ndcg10": 0.3677
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.3038
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.443
+     },
+     "ndcg_with_pull10": {
+      "n": 35,
+      "ndcg10": 0.4559
+     },
+     "ndcg_without_pull10": {
+      "n": 44,
+      "ndcg10": 0.28
+     },
+     "ndcg_with_pull3": {
+      "n": 24,
+      "ndcg10": 0.4664
+     },
+     "ndcg_without_pull3": {
+      "n": 55,
+      "ndcg10": 0.3106
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 1,
+    "pull10": 2,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "hardware/ex_15430_turn_4"
+    ]
+   }
+  },
+  "M0 no answers": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.204
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.3277
+   },
+   "pull3_macro": 0.1799,
+   "pull10_macro": 0.3084,
+   "mean_pulled_docs_top10": 0.521,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.5259
+   },
+   "ndcg_with_pull3": {
+    "n": 132,
+    "ndcg10": 0.5217
+   },
+   "ndcg_without_pull3": {
+    "n": 515,
+    "ndcg10": 0.5269
+   },
+   "ndcg_with_pull10": {
+    "n": 212,
+    "ndcg10": 0.5503
+   },
+   "ndcg_without_pull10": {
+    "n": 435,
+    "ndcg10": 0.514
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.1673
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.287
+     },
+     "ndcg_with_pull10": {
+      "n": 163,
+      "ndcg10": 0.5869
+     },
+     "ndcg_without_pull10": {
+      "n": 405,
+      "ndcg10": 0.5252
+     },
+     "ndcg_with_pull3": {
+      "n": 95,
+      "ndcg10": 0.5455
+     },
+     "ndcg_without_pull3": {
+      "n": 473,
+      "ndcg10": 0.5424
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.4684
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.6203
+     },
+     "ndcg_with_pull10": {
+      "n": 49,
+      "ndcg10": 0.4285
+     },
+     "ndcg_without_pull10": {
+      "n": 30,
+      "ndcg10": 0.3623
+     },
+     "ndcg_with_pull3": {
+      "n": 37,
+      "ndcg10": 0.4605
+     },
+     "ndcg_without_pull3": {
+      "n": 42,
+      "ndcg10": 0.3531
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 3,
+    "pull10": 4,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "earth_science/106_turn_3",
+     "hardware/ex_15430_turn_4",
+     "law/ex_106319_turn_4"
+    ]
+   }
+  },
+  "M0 hybrid stage": {
+   "turns_ge2": 647,
+   "pull3": {
+    "n": 647,
+    "share": 0.1453
+   },
+   "pull10": {
+    "n": 647,
+    "share": 0.2689
+   },
+   "pull3_macro": 0.128,
+   "pull10_macro": 0.247,
+   "mean_pulled_docs_top10": 0.41,
+   "ndcg_all_ge2": {
+    "n": 647,
+    "ndcg10": 0.4296
+   },
+   "ndcg_with_pull3": {
+    "n": 94,
+    "ndcg10": 0.4839
+   },
+   "ndcg_without_pull3": {
+    "n": 553,
+    "ndcg10": 0.4204
+   },
+   "ndcg_with_pull10": {
+    "n": 174,
+    "ndcg10": 0.4844
+   },
+   "ndcg_without_pull10": {
+    "n": 473,
+    "ndcg10": 0.4095
+   },
+   "by_gold": {
+    "recycled": {
+     "pull3": {
+      "n": 568,
+      "share": 0.125
+     },
+     "pull10": {
+      "n": 568,
+      "share": 0.2359
+     },
+     "ndcg_with_pull10": {
+      "n": 134,
+      "ndcg10": 0.5124
+     },
+     "ndcg_without_pull10": {
+      "n": 434,
+      "ndcg10": 0.4203
+     },
+     "ndcg_with_pull3": {
+      "n": 71,
+      "ndcg10": 0.532
+     },
+     "ndcg_without_pull3": {
+      "n": 497,
+      "ndcg10": 0.4292
+     }
+    },
+    "new": {
+     "pull3": {
+      "n": 79,
+      "share": 0.2911
+     },
+     "pull10": {
+      "n": 79,
+      "share": 0.5063
+     },
+     "ndcg_with_pull10": {
+      "n": 40,
+      "ndcg10": 0.3906
+     },
+     "ndcg_without_pull10": {
+      "n": 39,
+      "ndcg10": 0.2892
+     },
+     "ndcg_with_pull3": {
+      "n": 23,
+      "ndcg10": 0.3353
+     },
+     "ndcg_without_pull3": {
+      "n": 56,
+      "ndcg10": 0.3427
+     }
+    }
+   },
+   "labelled_2a_errors": {
+    "in_turns_ge2": 10,
+    "of": 15,
+    "pull3": 1,
+    "pull10": 4,
+    "topics_pull10": [
+     "biology/6_turn_5",
+     "earth_science/106_turn_3",
+     "hardware/ex_15430_turn_4",
+     "law/ex_106319_turn_4"
+    ]
+   }
+  }
+ },
+ "pull10_diff_vs_first": {
+  "2a_history (Hb+RE)": {
+   "diff": -0.0315,
+   "ci95": [
+    -0.0526,
+    -0.0105
+   ],
+   "p_le_0": 0.9985
+  },
+  "Hb hybrid stage": {
+   "diff": -0.0655,
+   "ci95": [
+    -0.0953,
+    -0.036
+   ],
+   "p_le_0": 1.0
+  },
+  "B current turn": {
+   "diff": -0.2187,
+   "ci95": [
+    -0.2557,
+    -0.1822
+   ],
+   "p_le_0": 1.0
+  },
+  "M0 no answers": {
+   "diff": -0.1064,
+   "ci95": [
+    -0.1374,
+    -0.0769
+   ],
+   "p_le_0": 1.0
+  },
+  "M0 hybrid stage": {
+   "diff": -0.1678,
+   "ci95": [
+    -0.2029,
+    -0.1353
+   ],
+   "p_le_0": 1.0
+  }
+ }
+}

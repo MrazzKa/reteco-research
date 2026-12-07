@@ -62,3 +62,8 @@ research/runs_v13/n3/rel_noans/
 research/runs_v13/n3/sub_noans/
 research/runs_v13/guid/rel_*/
 research/runs_v13/guid/sub_*/
+# 2026-12-07: D0 synthetic-release runs and dev links, D2 M0 submission runs / score dumps (reports kept)
+research/runs_v13/d0/sub_noans/
+research/runs_v13/d0/dev_1207/
+research/runs_v13/d2/sub_*/
+research/runs_v13/d2/m0_finals.json

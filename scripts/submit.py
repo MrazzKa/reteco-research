@@ -380,6 +380,12 @@ def run_variant(a, name, cfg, enc_cache):
         if rerank_head:
             stage_heads["re"] = lambda dom, q, pool: (rank(pool, how, scores[dom][q]) if how[0] != "none"
                                                       else [d for d, _ in pool])
+        # D2 (2026-12-07): the scored pool of the final ReasonEmbed stage (before any reranker), {dom: {qid: [[doc,
+        # score], ...]}} with the scores rounded as in the reason_rerank dumps, so that llm_rerank.py can run its grid
+        if how[0] != "none":
+            fin = {dom: {q: [[d, r6(x)] for d, x in scored(pending[dom][1][q][:rc["pool"]], how, scores[dom][q])]
+                         for q in pending[dom][1]} for dom in doms}
+            json.dump(fin, open(os.path.join(a.out, f"{name}__finals.json"), "w"))
         for st, fn in stage_heads.items():
             sdir = os.path.join(a.out, f"{name}__{st}")
             os.makedirs(sdir, exist_ok=True)

@@ -1,0 +1,15 @@
+[2a_auto] drones: 2a_history_noans  ({"turns": 38, "normalized_differs": 0, "turns_ge2": 27, "turns_ge2_with_answer": 0, "qa_pairs": 49, "empty_answers": 49, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] politics: 2a_history_noans  ({"turns": 54, "normalized_differs": 0, "turns_ge2": 41, "turns_ge2_with_answer": 0, "qa_pairs": 92, "empty_answers": 92, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] law: 2a_history_noans  ({"turns": 66, "normalized_differs": 0, "turns_ge2": 51, "turns_ge2_with_answer": 0, "qa_pairs": 117, "empty_answers": 117, "summary_questions": 8, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] medicalsciences: 2a_history_noans  ({"turns": 44, "normalized_differs": 0, "turns_ge2": 31, "turns_ge2_with_answer": 0, "qa_pairs": 57, "empty_answers": 57, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] hardware: 2a_history_noans  ({"turns": 58, "normalized_differs": 0, "turns_ge2": 44, "turns_ge2_with_answer": 0, "qa_pairs": 94, "empty_answers": 94, "summary_questions": 15, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] economics: 2a_history_noans  ({"turns": 92, "normalized_differs": 0, "turns_ge2": 70, "turns_ge2_with_answer": 0, "qa_pairs": 158, "empty_answers": 158, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] psychology: 2a_history_noans  ({"turns": 99, "normalized_differs": 0, "turns_ge2": 74, "turns_ge2_with_answer": 0, "qa_pairs": 161, "empty_answers": 161, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] biology: 2a_history_noans  ({"turns": 115, "normalized_differs": 0, "turns_ge2": 89, "turns_ge2_with_answer": 0, "qa_pairs": 201, "empty_answers": 201, "summary_questions": 39, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] sustainable_living: 2a_history_noans  ({"turns": 84, "normalized_differs": 0, "turns_ge2": 61, "turns_ge2_with_answer": 0, "qa_pairs": 119, "empty_answers": 119, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] robotics: 2a_history_noans  ({"turns": 75, "normalized_differs": 0, "turns_ge2": 55, "turns_ge2_with_answer": 0, "qa_pairs": 109, "empty_answers": 109, "summary_questions": 0, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] earth_science: 2a_history_noans  ({"turns": 133, "normalized_differs": 0, "turns_ge2": 104, "turns_ge2_with_answer": 0, "qa_pairs": 246, "empty_answers": 246, "summary_questions": 30, "unparsed_lines": 0, "empty_history": 0})
+[2a_auto] domains per run: {'2a_history_rr': 0, '2a_history_noans': 11}; files in ../research/runs_v13/d0/sub_noans/2a_auto
+== 2a_auto: official macro 0.4908 (research 0.4908)
+== 2a_history_noans: official macro 0.4908 (research 0.4908)
+=== 13:48:43 ALLDONE 531 s

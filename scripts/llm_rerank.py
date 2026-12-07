@@ -45,6 +45,8 @@ WEIGHTS = [round(0.1 * i, 1) for i in range(1, 10)]
 CONDS = {"1a": (1, "1a", "1a", None), "1b": (1, "1b_query+step", "1b_query+step", None),
          "2a_current": (2, "2a_current", "2a_current", None), "2a_history": (2, "2a_current", "2a_current", "2a_hist3qa"),
          "2a_history_q": (2, "2a_current", "2a_current", "2a_hist3q"),
+         # D2 (2026-12-07): M0 = Hb body of the answer-free turn (history.without_answers), as submit.py builds it
+         "2a_history_noans": (2, "2a_current", "2a_current", "2a_hist3qa"),
          # rule 19: Hb query + "\nReasoning: " + subquestion_reasoning, history cut to the query limit (never SR)
          "2a_history_sr": (2, "2a_current", "2a_current", "2a_hist3qa")}
 
@@ -133,7 +135,16 @@ def query_texts(data, cond, split, dom, tok=None, query_len=1024):
         from llm_expand import history_body
         bench = json.load(open(os.path.join(d, f"benchmark_{split}.json"), encoding="utf-8"))
         bench = [bench] if isinstance(bench, dict) else bench
-        qt = {f"{c['id']}_turn_{t['turn_id']}": history_body(t, hist == "2a_hist3qa") for c in bench for t in c["turns"]}
+        if cond == "2a_history_noans":
+            import history as H
+            qt = {}
+            for c in bench:
+                for t in c["turns"]:
+                    ans, qs = H.answers(t), H.questions(t)
+                    qt[f"{c['id']}_turn_{t['turn_id']}"] = x = history_body(H.without_answers(t), True)
+                    H.assert_answer_free(x, ans, "reranker query", qs)
+        else:
+            qt = {f"{c['id']}_turn_{t['turn_id']}": history_body(t, hist == "2a_hist3qa") for c in bench for t in c["turns"]}
     if cond.endswith("_sr"):
         from sr import join_cut, sr_map
         srs = sr_map(data, dom, split)

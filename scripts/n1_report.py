@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""N1 (LOG 2026-11-23 12:58; analysis, no choice): query variants through the whole final system, recall@k of the
+"""N1 (LOG 2026-11-23 12:58; analysis, no choice; D1 2026-12-07: + r and h alone): query variants through the whole final system, recall@k of the
 q+r+h hybrid and the cost of the ReasonEmbed pool.
 
 Final system of a variant = its train-chosen hybrid (`linear*` of the hybrid report) + ReasonEmbed over the top 50
@@ -28,24 +28,32 @@ R = "research/runs_v13"
 # condition -> track, qrels condition, {variant: (hybrid report, hybrid condition, reason entry / dump name)}
 SPEC = {
     "1a": (1, "1a", {"q": ("qexp/t1/hybrid_1a.json", "1a__q", "n1_1a_q"),
+                     "r": ("qexp/t1/hybrid_1a.json", "1a__r", "d1_1a_r"),
+                     "h": ("qexp/t1/hybrid_1a.json", "1a__h", "d1_1a_h"),
                      "q+r": ("qexp/t1/hybrid_1a.json", "1a__q+r", "n1_1a_qr"),
                      "q+h": ("qexp/t1/hybrid_1a.json", "1a__q+h", "n1_1a_qh"),
                      "q+r+h": ("qexp/t1/hybrid_1a.json", "1a__q+r+h", "1a_rerun")}),
     "1b": (1, "1b_query+step", {"q": ("qexp/t1/hybrid_1b.json", "1b_query+step__q", "n1_1b_q"),
+                                "r": ("qexp/t1/hybrid_1b.json", "1b_query+step__r", "d1_1b_r"),
+                                "h": ("qexp/t1/hybrid_1b.json", "1b_query+step__h", "d1_1b_h"),
                                 "q+r": ("qexp/t1/hybrid_1b.json", "1b_query+step__q+r", "n1_1b_qr"),
                                 "q+h": ("qexp/t1/hybrid_1b.json", "1b_query+step__q+h", "n1_1b_qh"),
                                 "q+r+h": ("qexp/t1/hybrid_1b.json", "1b_query+step__q+r+h", "1b_rerun")}),
     "2a_current": (2, "2a_current", {"q": ("qexp/t2/hybrid_2a_current.json", "2a_current__q", "2a_cur_q"),
+                                     "r": ("qexp/t2/hybrid_2a_current.json", "2a_current__r", "d1_2a_r"),
+                                     "h": ("qexp/t2/hybrid_2a_current.json", "2a_current__h", "d1_2a_h"),
                                      "q+r": ("qexp/t2/hybrid_2a_current.json", "2a_current__q+r", "n1_2a_qr"),
                                      "q+h": ("qexp/t2/hybrid_2a_current.json", "2a_current__q+h", "n1_2a_qh"),
                                      "q+r+h": ("qexp/t2/hybrid_2a_current.json", "2a_current__q+r+h", "2a_nomaxp")}),
     "2a_history": (2, "2a_history", {"q": ("hist/t2/hybrid_h0.json", "2a_history", "2ah_h0"),
+                                     "r": ("hist/t2/hybrid_d1.json", "2a_hist3qa__r", "d1_2ah_r"),
+                                     "h": ("hist/t2/hybrid_d1.json", "2a_hist3qa__h", "d1_2ah_h"),
                                      "q+r": ("hist/t2/hybrid_n1.json", "2a_hist3qa__q+r", "n1_2ah_qr"),
                                      "q+h": ("hist/t2/hybrid_n1.json", "2a_hist3qa__q+h", "n1_2ah_qh"),
                                      "q+r+h": ("hist/t2/hybrid.json", "2a_hist3qa__q+r+h", "2ah_hybrid")}),
 }
-KS = (10, 20, 50, 100, 200, 1000)
-POOLS = (50, 100, 200, 1000)
+KS = (10, 20, 50, 100, 200, 500, 1000)
+POOLS = (50, 100, 200, 500, 1000)
 SEED = 20260921
 
 
@@ -87,6 +95,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--boot", type=int, default=10000)
     ap.add_argument("--conds", nargs="+", default=list(SPEC))
+    ap.add_argument("--variants-only", action="store_true", help="D1: skip recall / cost (they do not change)")
     a = ap.parse_args()
     tiebreak.set_mode("sha1")
     ndcg = ndcg_fn(a.kit)
@@ -137,13 +146,15 @@ def main():
                                     "dev_ci": ci_macro(res["dev"]["hybrid"], a.boot)}
             per[var] = res
             print(f"[{cname}] {var:<6} {name:<12} train {chk['train']:.4f} dev {chk['dev']:.4f} ({best})", flush=True)
-        for var in ("q", "q+r", "q+h"):
+        for var in [v for v in rows if v != "q+r+h"]:
             out[var]["delta_vs_qrh"] = {sp: bootstrap(per[var][sp]["final"], per["q+r+h"][sp]["final"], n=a.boot)
                                         for sp in ("train", "dev")}
         out["_bm25_q"]["delta_vs_qrh"] = {"dev": bootstrap(per["q"]["dev"]["bm25"], per["q+r+h"]["dev"]["final"], n=a.boot)}
         out["_hybrid_q"]["delta_vs_qrh"] = {"dev": bootstrap(per["q"]["dev"]["hybrid"], per["q+r+h"]["dev"]["final"], n=a.boot)}
         rep["variants"][cname] = out
         # recall@k of the q+r+h hybrid (full train / dev, submission order) and the ReasonEmbed cost on dev
+        if a.variants_only:
+            continue
         hpath, hcond, _ = rows["q+r+h"]
         hyb = json.load(open(os.path.join(a.root, R, hpath)))
         hc = hyb["conditions"][hcond]

@@ -1,5 +1,5 @@
 {
- "_about": "Frozen submission configuration (LOG rules 6-17). Generated 2026-11-02 from the train-chosen reports; used by scripts/submit.py. Paths are relative to the repository root. Updated 2026-11-10: rule-14 fallback 2a_history_q and the 2a automation (_auto_2a). Updated 2026-11-16: pool 100 dropped (supervisor decision of 2026-11-11): 1a main = pool 50; 1a_p100 and 2a_nomaxp_p100 unused.",
+ "_about": "Frozen submission configuration (LOG rules 6-17). Generated 2026-11-02 from the train-chosen reports; used by scripts/submit.py. Paths are relative to the repository root. Updated 2026-11-10: rule-14 fallback 2a_history_q and the 2a automation (_auto_2a). Updated 2026-11-16: pool 100 dropped (supervisor decision of 2026-11-11): 1a main = pool 50; 1a_p100 and 2a_nomaxp_p100 unused. Updated 2026-12-07 (supervisor decision of 2026-11-23): one answer-free system = 2a_history_noans (M0) as the 2a fallback and the without_answers branch of 2a_auto; 2a_history_q unused.",
  "tie_key": "sha1",
  "seeds": {
   "llm": 0,
@@ -683,7 +683,7 @@
     "reasonembed_query": "current question first, then the last <=3 earlier questions (no answers), whitespace-collapsed",
     "answer_free": "asserted per topic in submit.py (history.assert_answer_free)"
    },
-   "role": "main when the history has no earlier answers (rule 14; chosen by 2a_auto); fallback without answers",
+   "role": "unused since 2026-11-23 (supervisor): replaced by 2a_history_noans; main when the history has no earlier answers (rule 14; chosen by 2a_auto); fallback without answers",
    "train_research": 0.5168
   },
   "2a_history_rr": {
@@ -1159,7 +1159,7 @@
     "reasonembed_query": "same text as the LLM input, whitespace-collapsed",
     "answers": "removed from conversation_history before any text is built (N3)"
    },
-   "role": "separate run: candidate replacement for 2a_history_q (the answer-free fallback), so that the paper describes a single no-answer system (M0); which one is the fallback is the supervisor's decision",
+   "role": "answer-free run: the 2a fallback and the without_answers branch of 2a_auto (supervisor, 2026-11-23); = M0",
    "train_research": 0.522,
    "strip_answers": true
   },
@@ -1376,14 +1376,14 @@
   ],
   "2a": [
    "2a_history",
-   "2a_history_q",
+   "2a_history_noans",
    "2a_nomaxp",
    "2a_maxp"
   ]
  },
  "_auto_2a": {
   "with_answers": "2a_history_rr",
-  "without_answers": "2a_history_q",
+  "without_answers": "2a_history_noans",
   "run_id": "UA_2a_auto",
   "rule": "per Track-2 domain file: if any turn with turn_id >= 2 has a non-empty parsed earlier answer in conversation_history -> with_answers, else without_answers (LOG rule 14)"
  },
@@ -1392,16 +1392,16 @@
    "1a_p100"
   ],
   "2a": [
-   "2a_nomaxp_p100"
+   "2a_nomaxp_p100",
+   "2a_history_q"
   ],
-  "why": "pool 100 dropped by the supervisor on 2026-11-11 (cost decision, not a train rule)"
+  "why": "pool 100 dropped by the supervisor on 2026-11-11 (cost decision, not a train rule); 2a_history_q (H0q+RE) dropped by the supervisor on 2026-11-23: the answer-free system is M0 = 2a_history_noans"
  },
  "_separate_runs": {
   "2a": [
-   "2a_history_sr",
-   "2a_history_noans"
+   "2a_history_sr"
   ],
-  "why": "rule 19: 2a_history_sr tested as a separate run (supervisor, 11.11; not submitted to the test, 19.11); N3 (2026-11-23): 2a_history_noans = M0, candidate replacement for 2a_history_q; rule 20 (2026-11-23): 1a_guid / 1b_guid use the Track-1 query-side guidance (a test input since the organisers' mail of 18.11 / 21.11)",
+  "why": "rule 19: 2a_history_sr tested as a separate run (supervisor, 11.11; not submitted to the test, 19.11); N3 (2026-11-23): 2a_history_noans = M0, candidate replacement for 2a_history_q; rule 20 (2026-11-23): 1a_guid / 1b_guid use the Track-1 query-side guidance (a test input since the organisers' mail of 18.11 / 21.11); 2026-12-07: 2a_history_noans moved to _fallback_runs / _auto_2a.without_answers (supervisor, 23.11)",
   "1a": [
    "1a_guid"
   ],

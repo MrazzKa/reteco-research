@@ -2446,3 +2446,120 @@ outside the repo: report `~/semeval-reteco/notes/RETECO_report_2026-11-23.{md,tx
   copy on the desktop) and the handoff zip on the desktop (git bundle, notes, LLM caches incl. guidance and N4 draws,
   reranker cache, session transcript).
 time: session 12:51–20:30 (estimate 8–12 h); GPU ≈ 7.5 h (N1 0.4, rule 20 1.9, N3 + N4 4.0, checks + rehearsal 1.3).
+
+## 2026-12-07 13:38 — D0: sync; supervisor's decisions of 23.11; organisers' answers of 26.11 / 05.12 (no run)
+sync: origin/main = 42619bb (nothing new). Starter kit 7ee8acf → 069fd1b (05–06.12): registration form open (one per
+  team); `scorer.py` now scores like the leaderboard (every qrels topic counts, a missing topic = 0; a doc id counts at
+  its first occurrence; order read from the score column, ties by doc id descending as pytrec_eval; `--corpus` drops
+  unknown ids); `format_checker.py` warns on duplicate doc ids, requires finite scores; new `score_runs.py`
+  (per-domain macro, then over domains). Re-scored the 23.11 test-day rehearsal files (dev qrels) with the new scorer:
+  1a 0.3667, 1b 0.4053, 2a_auto 0.5507, 2a_history 0.5475, 2a_history_q 0.4802 — identical (our files have strictly
+  decreasing scores, no duplicates, every topic). Site: "use the train and dev guidance files for development, and the
+  query-side guidance released with the Track 1 test questions at test time" (as recorded on 23.11).
+supervisor's decisions (meeting 2026-11-23; recorded as the supervisor's decisions, not train rules):
+  1. Team name: **CLU Lab**.
+  2. One answer-free system: the main pipeline with the answers removed (M0 = `2a_history_noans`). H0q+RE
+     (`2a_history_q`) is no longer described or submitted. In `configs/submission.json` `2a_history_noans` becomes the
+     2a fallback and the `without_answers` branch of `2a_auto`; `2a_history_q` moves to `_unused_runs`.
+  3. Stage ablation to be repeated without answers: is the largest effect still the largest? (→ D2)
+  4. Query variants: add "r only" and "h only" (no question) through the whole system. (→ D1)
+  5. Error "the history pulls back" (case 2a.11: gold 2nd after the hybrid, 20th at the end; top = the previous turn's
+     topic): how frequent; try more weight on the current question at the hybrid stage (separate vector for the current
+     question, history, r, h; current question ×4; BM25: question repeated). Steven: "worth exploring". (→ D3, rule 21)
+  6. Test-day time does not matter until the submission week. The paper needs one sentence on why ReasonEmbed
+     re-scores only the top 50 (1000 too expensive) with numbers for 200 / 500 / 1000. (→ D4)
+  7. Next meeting before 10 January.
+organisers: 26.11 — `subquestion_reasoning` IS in the test release and may be used; the supervisor's decision of
+  19.11 stands: the SR run is not submitted, only described in the paper. 05.12 — for 1a any retrieval method is
+  allowed.
+plan / estimates (6 h session, hard stop 19:38): D0 15 min · D1 ~45 min · D2 ~45 min · D3 ~2–2.5 h · D4 ~20 min ·
+  D5 ~30 min · D6 30 min.
+
+## 2026-12-07 13:43 — D1 (written before running; analysis, no choice): r only and h only through the whole system
+what: AQ gains the variants r (LLM reasoning alone, no question) and h (HyDE passage alone) for 1a, 1b, 2a current
+  (B) and 2a history (Hb, no reranker): hybrid + ReasonEmbed over the top 50 (pool 50).
+how: only the first-stage text varies (BM25 text / dense vector = r alone or h alone, as `qexp_search.py` variants
+  `r`, `h`); the ReasonEmbed query is the same as in the main system (1a/1b/2a current: the question; 2a history: the
+  Hb history body) — every N1 row is built the same way. Fusion = the train-chosen `linear*` of the rule-6 hybrid
+  reports, which already contain `1a__r`, `1a__h`, `1b_query+step__r/h`, `2a_current__r/h`; for 2a history the runs are
+  made now (`qexp_search.py --cond 2a_hist3qa --query-cond 2a_history_qfirst --variants r h`, out `runs_v13/hist/t2`)
+  and fused with `hybrid.py` (grid tuned on full train, as rules 6 / 11; report `hist/t2/hybrid_d1.json`).
+  ReasonEmbed way per variant = best on the rule-8 train subsample in the rule-8 grid (none / top N / interp 0.1–0.9),
+  as in N1 (names `d1_<task>_r`, `d1_<task>_h`; score dumps `runs_v13/scores/`). No new generations.
+report: `n1_report.py` extended (q, r, h, q+r, q+h, q+r+h), train subsample / dev [95% CI] / Δ to q+r+h with CI
+  (train and dev); RESULTS AQ, `c_variants.tex` / `t9_variants.tex`.
+estimate: qexp + hybrid ~10 min, ReasonEmbed 8 runs ~30–60 min (new pool documents), report 10 min.
+
+## 2026-12-07 13:43 — D2 (written before running; analysis, no choice): stage ablation without answers (input M0)
+stages, 2a history, every earlier answer removed (as RESULTS AE, same topics per stage: rule-8 train subsample 330 /
+  dev 858):
+  1. BM25 on the answer-free history text (current question + history without answers = rule-14 `2a_history_qonly_qfirst`
+     text; runs `histq/t2` `2a_hist3q__q`) — the code checks on every topic that this text equals the q text M0 uses.
+  2. + dense: hybrid of that text (rule-14 H0q hybrid, fusion tuned on full train: z-score α 0.7).
+  3. + LLM (q+r+h): the M0 hybrid stage (`n4/sub/s0/*/2a_history_noans__hybrid`, frozen fusion z-score α 0.6).
+  4. + ReasonEmbed top 50 = M0 (`2a_history_noans`; train sub 0.5220 / dev 0.4908).
+  5. + reranker: Qwen3-Reranker-0.6B fp16 over the M0 top 20, z-interpolation; weight = best on the train subsample in
+     the rule-16 grid (none / only@10,20 / interp@10,20 w 0.1–0.9) — `llm_rerank.py` with a new condition
+     `2a_history_noans` (query = the Hb history body of the answer-free turn, i.e. exactly the M0 ReasonEmbed query);
+     new pairs are scored and cached.
+report: train / dev [95% CI], Δ to the previous stage [CI]; next to it the AE column with answers. One-line reading:
+  which stage gives most without answers and whether this matches the picture with answers. New `c_ablation_noans.tex`
+  and numbers.json `ablation_noans.*`.
+estimate: reranker pairs ~23,800 at ~18 pairs/s ≈ 20–25 min GPU; report ~20 min.
+
+## 2026-12-07 13:46 — D3a (written before running; analysis, no choice): how often does the history pull back?
+definition (dev, Track-2 turns with turn ≥ 2): a "pull" at k = the run's top k contains a document that is gold for an
+  earlier turn of the same conversation but NOT gold for the current turn ("earlier-turn gold"). Earlier turns' gold
+  is read only here, for the analysis; no system reads it.
+runs: main `2a_history_rr` (submitted dev files of 16.11), `2a_history` (Hb + ReasonEmbed), B (`2a_nomaxp`, current
+  turn only) and M0 (`2a_history_noans`), plus the hybrid stage of the main pipeline (where the pull is made).
+report: share of turns with a pull at k = 3 and k = 10 (macro over domains and micro), nDCG@10 of turns with vs
+  without a pull, split by recycled gold (the current gold contains an earlier turn's gold) / new gold; how many of the
+  15 labelled 2a error topics (RESULTS AO; the 45 labelled errors include 30 Track-1 topics, where a pull cannot
+  exist) have a pull at k = 3 / 10. Script `scripts/pull_back.py` → `runs_v13/d3/pull.json`, RESULTS AV.
+
+## 2026-12-07 13:46 — rule 21 (written before any run of it): more weight to the current question at the hybrid stage
+base: `2a_history` = Hb (q = current question + newline + released history; LLM reason r + hyde h; BM25 text
+  "q\nr\nh"; dense v = norm(e_q(q) + e_q(r) + e_d(h)), bge-base 512; fusion z-score α 0.6; ReasonEmbed w 0.9, pool 50;
+  train sub 0.5830 / dev 0.5475). Same generations, same topics, paired comparison.
+candidate texts: c = the current question (the 2a_current text), H = the q text with the leading current question
+  removed (the history alone; empty on the first turn).
+  dense: v = norm(w_q·e_q(c) + e_q(H) + e_q(r) + e_d(h)), w_q ∈ {1, 2, 4} (no e_q(H) term when H is empty);
+  BM25: text = c repeated k times, then H, r, h (newline-joined), k ∈ {1, 2, 4} (k = 1 is exactly the current text).
+  Grid (w_q, k) ∈ {1, 2, 4}²: 9 points. Fusion re-tuned on full train for every point with `hybrid.py` (same grid as
+  rule 11); the separate-vector point (w_q 1, k 1) vs the current one-vector hybrid is reported (how much the split of
+  q into c and H alone changes).
+choice: the point with the best full-train hybrid macro (linear*) → ReasonEmbed over its top 50 (query unchanged:
+  the Hb body; weight = best on the rule-8 train subsample in the rule-8 grid). Adopted as the new 2a hybrid stage only
+  if its final train-subsample macro − `2a_history` final (0.5830) ≥ +0.005 with paired bootstrap lower bound > 0
+  (within domain, 10,000, seed 20260921); otherwise no change. If adopted: the reranker (rule-16 grid, weight re-chosen
+  on train) on top, and the new rr run replaces `2a_history_rr` in the submission only if it beats `2a_history_rr`
+  (train sub 0.5999) by the same margin; then the dev check via submit.py / score_submission. Dev once per configuration.
+  If time allows (analysis only): the ReasonEmbed query with the current question repeated twice at the start.
+report: train / dev, Δ [CI] to `2a_history`; the pull share (D3a) of the best point vs the base; recycled / new gold.
+  If adopted, the same scheme on M0 (no answers) as an analysis. Script `scripts/rule21_search.py`, out
+  `runs_v13/r21/`. RESULTS AW.
+estimate: search 9 BM25 + 3 dense runs ~10 min, hybrid 9 points ~15 min CPU, ReasonEmbed 1 run ~10 min, report ~20 min.
+
+## 2026-12-07 13:46 — D4 (written before running; analysis, no choice): ReasonEmbed cost by pool depth
+what: distinct documents ReasonEmbed must encode (cold cache, per-domain union of the pools) for pool 50 / 100 / 200 /
+  500 / 1000 of the main q+r+h hybrids (1a, 1b, 2a current, 2a history), dev and an estimate for the test (dev docs per
+  topic × the test topic count when known; else stated per 1,000 topics); hours at 7 and 10 docs/s (RESULTS AF);
+  hybrid recall at the same depths (dev). CPU only (`n1_report.py` pools, depth 500 added). RESULTS AQ/AX, `t5_compute`,
+  numbers.json `cost.*`.
+
+## 2026-12-07 13:39–13:48 — D0 result: `2a_auto` without answers → `2a_history_noans`; config and README updated
+config (`configs/submission.json`, supervisor's decision 2 of 23.11): `_auto_2a.without_answers` = `2a_history_noans`;
+  `_fallback_runs.2a` = `2a_history`, `2a_history_noans`, `2a_nomaxp`, `2a_maxp`; `2a_history_q` → `_unused_runs`;
+  `_separate_runs.2a` = `2a_history_sr` only; roles updated. `run_test.sh` takes its run list from the config, so the
+  test day now builds `2a_history_noans` instead of `2a_history_q`.
+check (`queue_1207a.sh`, 531 s): `submit.py --variants 2a_auto` on the synthetic answer-free test release from dev
+  (`n3/rel_noans`, split "test", 0 turns with answers) → `2a_auto` chose `2a_history_noans` in **11 / 11** domains
+  (counters: turns_ge2_with_answer 0, unparsed_lines 0, normalized_differs 0 everywhere); scored with the dev qrels:
+  `2a_auto` **0.4908 = research 0.4908**, `2a_history_noans` 0.4908; format_checker exit 0 on 22 / 22 files
+  (`d0/check_auto_noans.json`). No LLM generation (pre-generation 0.1 s); the `2a_history_rr` branch, built anyway,
+  scored new reranker pairs for the answer-free queries (they are cached and reused by D2).
+submission table (2026-12-07, `final_1110.py` over `d0/dev_1207` = the 16.11 / 23.11 dev files → `final_1207.json`):
+  unchanged numbers; the answer-free row is now `UA_2a_history_noans` 0.4908 [0.4662, 0.5153] (train sub 0.5220).
+README: state of 2026-12-07; "How to make a submission" and "Test day" follow the config.
+time: estimate ≤ 15 min / actual ~10 min (+ 9 min GPU in the background).

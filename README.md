@@ -5,6 +5,13 @@ Directed Research (INFO 492, University of Arizona) on **SemEval-2027 Task 1 —
 
 Code, experiment log and generated results only. Notes and meeting briefs are kept outside the repo.
 
+**2026-12-07 (LOG 2026-12-07, RESULTS X of 2026-12-07 and AV–AY):** team name **CLU Lab** (supervisor, 23.11). One
+answer-free system: `2a_history_noans` (M0 = the main pipeline with every earlier answer removed, dev 0.4908) is now the
+2a fallback and the `without_answers` branch of `2a_auto`; `2a_history_q` (H0q+RE) is unused (`_unused_runs`).
+Checked on a synthetic answer-free test release from dev: `2a_auto` → `2a_history_noans` in 11 / 11 domains, 0.4908,
+format_checker exit 0. Main runs unchanged unless rule 21 says otherwise (see LOG). The starter kit's new scorer
+(05.12, leaderboard rules) gives the same numbers on our files.
+
 **2026-11-23 (RESULTS AQ–AU, LOG 2026-11-23):** main runs unchanged. (1) Query variants through the whole final
 system (N1): with no LLM at all (question → BM25 + dense → ReasonEmbed) dev is 1a 0.348, 1b 0.366, 2a current 0.359,
 2a history 0.538 (vs 0.367 / 0.405 / 0.378 / 0.548 with q+r+h); one LLM text (q+r or q+h) is within ±0.01 of q+r+h.
@@ -174,10 +181,11 @@ Everything that defines a submitted run is frozen in `configs/submission.json` (
 quantisation, prompts, fusion weights, depths, ReasonEmbed weight, reranker, MaxP on/off, tie key, seeds);
 `scripts/submit.py` reads only that file, the release topic files and the corpora (never qrels). One run file per
 (variant, domain), because Track-2 topic ids repeat across domains. Main runs: `1a`, `1b`, and for 2a the
-automatic `2a_auto` (= `2a_history_rr` or `2a_history_q` per domain file); fallbacks: `1a_noRE`, `1b_noRE`,
-`2a_history`, `2a_history_q`, `2a_nomaxp`, `2a_maxp` (listed under `_main_runs` / `_fallback_runs` / `_auto_2a`); separate
+automatic `2a_auto` (= `2a_history_rr` or `2a_history_noans` per domain file; `2a_history_q` until 2026-12-07);
+fallbacks: `1a_noRE`, `1b_noRE`, `2a_history`, `2a_history_noans`, `2a_nomaxp`, `2a_maxp` (listed under `_main_runs` / `_fallback_runs` / `_auto_2a`); separate
 run `2a_history_sr` (rule 19, `subquestion_reasoning`; a turn without it gets the `2a_history_rr` ranking). `1a_p100` and
-`2a_nomaxp_p100` stay in the config as unused (`_unused_runs`, pool 100 dropped 11.11). Official format
+`2a_nomaxp_p100` stay in the config as unused (`_unused_runs`, pool 100 dropped 11.11), and so does `2a_history_q`
+(replaced by `2a_history_noans` on the supervisor's decision of 23.11). Official format
 `qid Q0 docid rank score run_id`, depth 1000.
 
 ```bash
@@ -190,8 +198,8 @@ python submit.py --variants 1a 1b 1a_noRE 1b_noRE --data $D --split test --out .
 python submit.py --variants 2a_auto 2a_history 2a_nomaxp 2a_maxp 2a_history_sr \
     --data $D --split test --out ../research/runs_v13/submit/test
 # 2. dev check of the same pipeline (official checker + scorer, compares with the research numbers)
-python submit.py --variants 1a 1b 2a_history_rr 2a_history_q --data $D --split dev --out ../research/runs_v13/submit/dev
-python score_submission.py --sub ../research/runs_v13/submit/dev --variants 1a 1b 2a_history_rr 2a_history_q \
+python submit.py --variants 1a 1b 2a_history_rr 2a_history_noans --data $D --split dev --out ../research/runs_v13/submit/dev
+python score_submission.py --sub ../research/runs_v13/submit/dev --variants 1a 1b 2a_history_rr 2a_history_noans \
     --data $D --kit $K --out ../research/runs_v13/submit_check.json
 # 3. per file: format check against the corpus (Track 1 doc key "id", Track 2 "doc_id")
 python $K/format_checker.py ../research/runs_v13/submit/test/1a/iota.txt --corpus $D/track1_tempo/iota/documents.jsonl --doc-key id
@@ -199,7 +207,8 @@ python $K/format_checker.py ../research/runs_v13/submit/test/1a/iota.txt --corpu
 
 **2a automation (`--variants 2a_auto`, LOG rule 14).** For each Track-2 domain file `submit.py` parses every turn's
 `conversation_history` (`scripts/history.py`): if at least one turn with `turn_id` ≥ 2 has a non-empty earlier
-answer, the domain gets `2a_history_rr` (needs the answers), otherwise `2a_history_q` (uses none). Both variants are
+answer, the domain gets `2a_history_rr` (needs the answers), otherwise `2a_history_noans` (the same pipeline with every
+earlier answer removed before any text is built; until 2026-12-07 `2a_history_q`). Both variants are
 always built in full; the chosen files are copied to `<out>/2a_auto/<domain>.txt` with run id `UA_2a_auto`, and
 `<out>/2a_auto/decision.json` records the decision and the parser counters per domain (turns, turns ≥ 2, turns with an
 answer, Q/A pairs, empty answers, summary questions, unparsed lines). Check the counters on the real test files
@@ -232,7 +241,8 @@ The dev numbers are reproduced exactly only from the cached generations.
 ## Test day (2026-11-23)
 
 One command builds, checks and summarises every submitted run (main + backup runs of `configs/submission.json`;
-separate runs such as `2a_history_sr`, `2a_history_noans`, `1a_guid` / `1b_guid` are not included):
+separate runs such as `2a_history_sr`, `1a_guid` / `1b_guid` are not included; `2a_history_noans` is a fallback since
+2026-12-07 and is built):
 
 ```bash
 cd ~/semeval-reteco/reteco-research
@@ -259,7 +269,7 @@ Checklist:
    train/dev (see "History parser" below) and the choice must be checked by hand.
 5. Submit the files of `<out>/1a`, `<out>/1b`, `<out>/2a_auto` as the main runs and the backups as listed in
    `_fallback_runs` (one file per domain, `qid Q0 docid rank score run_id`, depth 1000).
-6. Separate runs only on the supervisor's decision: `submit.py --variants 2a_history_noans 1a_guid 1b_guid ...`
+6. Separate runs only on the supervisor's decision: `submit.py --variants 1a_guid 1b_guid ...`
    (`1a_guid` / `1b_guid` need the Track-1 guidance file of the release; a query without guidance falls back to the
    main ranking, counted in the manifest).
 
